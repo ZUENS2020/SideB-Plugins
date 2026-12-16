@@ -1,0 +1,145 @@
+{
+  "schema": 2,
+  "packages": [
+    {
+      "id": "find-artist",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/find-artist/1.0.0/429d229742ef533e7ee95789015c15fc2092c08e8c13fbd787e7117f53eff855.sbp",
+      "sha256": "429d229742ef533e7ee95789015c15fc2092c08e8c13fbd787e7117f53eff855",
+      "manifest": "{\"api\": 1, \"description\": \"在设置的脚本页手动运行，列出曲库中相同艺人的歌曲。\", \"files\": {\"main.js\": \"880076e167464e26f90c2e1d6574abf78e65039edfddd0b24c329acb2efcda9d\"}, \"id\": \"find-artist\", \"kind\": \"js-command\", \"name\": \"查找同一艺人\", \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "lines-json",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/lines-json/1.0.0/a01abf0d382d4d9572f8aad44be91b17b6ef115062fe013c42d58cdfc1d504f6.sbp",
+      "sha256": "a01abf0d382d4d9572f8aad44be91b17b6ef115062fe013c42d58cdfc1d504f6",
+      "manifest": "{\"api\": 1, \"description\": \"读取同名 .lines.lyrics.json 文件中的时间、歌词与译文。\", \"files\": {\"main.js\": \"655fca58c6f98c1aba1317804d6e6f057809a223d52e188eae2308027ad88793\"}, \"id\": \"lines-json\", \"kind\": \"js-lyrics\", \"name\": \"逐行歌词示例\", \"requires\": [\"javascript\"], \"suffixes\": [\"lines.lyrics.json\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "local-karaoke",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/local-karaoke/0.6.0/d0067bb9831f9e857814c34e6bce749b3b0dc66ee72927c94994727808261d17.sbp",
+      "sha256": "d0067bb9831f9e857814c34e6bce749b3b0dc66ee72927c94994727808261d17",
+      "manifest": "{\"api\": 1, \"description\": \"把同名 .karaoke.lrc 文件交给已启用的本地歌词插件。\", \"files\": {}, \"id\": \"local-karaoke\", \"kind\": \"sidecar\", \"name\": \"自定义歌词后缀\", \"requires\": [\"lyrics\"], \"suffixes\": [\"karaoke.lrc\"], \"version\": \"0.6.0\"}"
+    },
+    {
+      "id": "track-inspector",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/track-inspector/1.0.0/3f1d867d28c3a67eb6399fa062f9d1abbd3ee3b96be1c613cbc4a1fdbe131734.sbp",
+      "sha256": "3f1d867d28c3a67eb6399fa062f9d1abbd3ee3b96be1c613cbc4a1fdbe131734",
+      "manifest": "{\"api\": 1, \"description\": \"为侧栏、歌曲菜单、播放页和设置添加入口。需 JavaScript 引擎，完全离线。\", \"files\": {\"main.js\": \"f6f9d237ffa4b615c642b59ea37d92443c0ae580ecd246b4deb458e947445aac\"}, \"hooks\": [\"app.ready\", \"track.changed\", \"queue.changed\", \"playback.play\", \"playback.pause\", \"lyrics.loaded\"], \"id\": \"track-inspector\", \"kind\": \"js-ui\", \"name\": \"曲目信息卡\", \"placements\": [{\"id\": \"now\", \"target\": \"sidebar\", \"title\": \"正在听\"}, {\"id\": \"metadata\", \"target\": \"track\", \"title\": \"曲目信息\"}, {\"id\": \"playback\", \"target\": \"player\", \"title\": \"播放详情\"}, {\"id\": \"library\", \"target\": \"settings\", \"title\": \"资料库概览\"}], \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "find-artist",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 2,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/find-artist/1.0.0/536c25e0e6cf3da0a79003228602462579126887daeb3d2129e35a60b7006eba.sbp",
+      "sha256": "536c25e0e6cf3da0a79003228602462579126887daeb3d2129e35a60b7006eba",
+      "manifest": "{\"api\": 1, \"description\": \"在设置的脚本页手动运行，列出曲库中相同艺人的歌曲。\", \"files\": {\"main.js\": \"a586debee98bc254eb8b3e9e6431576644b6b7f99d054712727cc678e47584da\"}, \"id\": \"find-artist\", \"kind\": \"js-command\", \"name\": \"查找同一艺人\", \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "lines-json",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 2,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/lines-json/1.0.0/6c149df9884fc19d97a52bee9cc12e9a37a25bc7068d44ff2b1db3b5c24031b2.sbp",
+      "sha256": "6c149df9884fc19d97a52bee9cc12e9a37a25bc7068d44ff2b1db3b5c24031b2",
+      "manifest": "{\"api\": 1, \"description\": \"读取同名 .lines.lyrics.json 文件中的时间、歌词与译文。\", \"files\": {\"main.js\": \"21904343544e50476ebb399ccc8cb58b35309dd43e705a64cd8ba03cb66aea7f\"}, \"id\": \"lines-json\", \"kind\": \"js-lyrics\", \"name\": \"逐行歌词示例\", \"requires\": [\"javascript\"], \"suffixes\": [\"lines.lyrics.json\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "track-inspector",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 2,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/track-inspector/1.0.0/36851c254bce6bffb1ff9fba2cf8d1c54e78b6e00d96259b030e26dff9fc7d0c.sbp",
+      "sha256": "36851c254bce6bffb1ff9fba2cf8d1c54e78b6e00d96259b030e26dff9fc7d0c",
+      "manifest": "{\"api\": 1, \"description\": \"为侧栏、歌曲菜单、播放页和设置添加入口。需 JavaScript 引擎，完全离线。\", \"files\": {\"main.js\": \"b5a681428d2916eb339a7a654aa72336a3e487f4cca4af150e531d89b68fa122\"}, \"hooks\": [\"app.ready\", \"track.changed\", \"queue.changed\", \"playback.play\", \"playback.pause\", \"lyrics.loaded\"], \"id\": \"track-inspector\", \"kind\": \"js-ui\", \"name\": \"曲目信息卡\", \"placements\": [{\"id\": \"now\", \"target\": \"sidebar\", \"title\": \"正在听\"}, {\"id\": \"metadata\", \"target\": \"track\", \"title\": \"曲目信息\"}, {\"id\": \"playback\", \"target\": \"player\", \"title\": \"播放详情\"}, {\"id\": \"library\", \"target\": \"settings\", \"title\": \"资料库概览\"}], \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "iris",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/iris/1.0.0/afabb8a261efe7e322f322733851d58f4f5926d5748026813c5d543396e1976b.sbp",
+      "sha256": "afabb8a261efe7e322f322733851d58f4f5926d5748026813c5d543396e1976b",
+      "manifest": "{\"api\": 1, \"appearance\": {\"accent\": 6571212, \"canvas\": 16645119, \"heading\": \"今日精选\", \"radius\": 25, \"sidebar\": 15789306, \"sidebar_width\": 230, \"tile_width\": 208}, \"description\": \"淡紫色侧栏与主页快捷面板。仅打开面板时运行脚本。\", \"files\": {\"main.js\": \"6d1908ddf06065fcf34f54d3c6163c477114eca5435c9159db8455259f13e9d3\"}, \"id\": \"iris\", \"kind\": \"js-ui\", \"name\": \"鸢尾 · 听歌面板\", \"placements\": [{\"id\": \"desk\", \"target\": \"home\", \"title\": \"听歌面板\"}, {\"id\": \"card\", \"target\": \"sidebar\", \"title\": \"听歌面板\"}], \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "iris",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.1.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/iris/1.1.0/ddd3519c2e9b73c45826cf6bfa294454c261a08faba598b85d466d1f5c40cb8e.sbp",
+      "sha256": "ddd3519c2e9b73c45826cf6bfa294454c261a08faba598b85d466d1f5c40cb8e",
+      "manifest": "{\"api\": 1, \"appearance\": {\"accent\": 6571212, \"canvas\": 16645119, \"heading\": \"今日精选\", \"radius\": 25, \"sidebar\": 15789306, \"sidebar_width\": 230, \"tile_width\": 208}, \"description\": \"淡紫色侧栏与主页快捷面板。仅打开面板时运行脚本。\", \"files\": {\"main.js\": \"9e9c4e84479b870d892ee06b5aee581072321ee72b42f7ec3e2f7811209b3925\"}, \"id\": \"iris\", \"kind\": \"js-ui\", \"name\": \"鸢尾 · 听歌面板\", \"placements\": [{\"id\": \"desk\", \"target\": \"home\", \"title\": \"听歌面板\"}, {\"id\": \"card\", \"target\": \"sidebar\", \"title\": \"听歌面板\"}], \"requires\": [\"javascript\"], \"version\": \"1.1.0\"}"
+    },
+    {
+      "id": "find-artist",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 3,
+      "commit": "92b6b66c1c6f12c8c85c241aa93c393d5d4a340e",
+      "path": "releases/4c3539bc01be749edf716767d1b05da9ee510873/portable/find-artist.sbp",
+      "sha256": "72d2e580fcbe4b408b13c8d690350d9ff64e94eed1155edcdf5ed01593515401",
+      "manifest": "{\"api\": 1, \"description\": \"在设置的脚本页手动运行，列出曲库中相同艺人的歌曲。\", \"files\": {\"main.js\": \"880076e167464e26f90c2e1d6574abf78e65039edfddd0b24c329acb2efcda9d\"}, \"id\": \"find-artist\", \"kind\": \"js-command\", \"name\": \"查找同一艺人\", \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "iris",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.1.0",
+      "revision": 2,
+      "commit": "92b6b66c1c6f12c8c85c241aa93c393d5d4a340e",
+      "path": "releases/4c3539bc01be749edf716767d1b05da9ee510873/portable/iris.sbp",
+      "sha256": "4c28d8c3ecea70ccc8e077b2af3d13e7618aed06435305294e0017346bb06cc5",
+      "manifest": "{\"api\": 1, \"appearance\": {\"accent\": 6571212, \"canvas\": 16645119, \"heading\": \"今日精选\", \"radius\": 25, \"sidebar\": 15789306, \"sidebar_width\": 230, \"tile_width\": 208}, \"description\": \"淡紫色侧栏与主页快捷面板。仅打开面板时运行脚本。\", \"files\": {\"main.js\": \"4a6af6c957e9ee3dea5dd3c028944579bd0035bba89581db82ff82cd7aebca2c\"}, \"id\": \"iris\", \"kind\": \"js-ui\", \"name\": \"鸢尾 · 听歌面板\", \"placements\": [{\"id\": \"desk\", \"target\": \"home\", \"title\": \"听歌面板\"}, {\"id\": \"card\", \"target\": \"sidebar\", \"title\": \"听歌面板\"}], \"requires\": [\"javascript\"], \"version\": \"1.1.0\"}"
+    },
+    {
+      "id": "lines-json",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 3,
+      "commit": "92b6b66c1c6f12c8c85c241aa93c393d5d4a340e",
+      "path": "releases/4c3539bc01be749edf716767d1b05da9ee510873/portable/lines-json.sbp",
+      "sha256": "21062983793957aa1697cae655605157fee4d6264d190d6582c84c774f93bd25",
+      "manifest": "{\"api\": 1, \"description\": \"读取同名 .lines.lyrics.json 文件中的时间、歌词与译文。\", \"files\": {\"main.js\": \"655fca58c6f98c1aba1317804d6e6f057809a223d52e188eae2308027ad88793\"}, \"id\": \"lines-json\", \"kind\": \"js-lyrics\", \"name\": \"逐行歌词示例\", \"requires\": [\"javascript\"], \"suffixes\": [\"lines.lyrics.json\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "local-karaoke",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 2,
+      "commit": "92b6b66c1c6f12c8c85c241aa93c393d5d4a340e",
+      "path": "releases/4c3539bc01be749edf716767d1b05da9ee510873/portable/local-karaoke.sbp",
+      "sha256": "3cea20b945dcbb99290d3841dd9d4bf0fcb169aae019c83857f5f59787a909c9",
+      "manifest": "{\"api\": 1, \"description\": \"把同名 .karaoke.lrc 文件交给已启用的本地歌词插件。\", \"files\": {}, \"id\": \"local-karaoke\", \"kind\": \"sidecar\", \"name\": \"自定义歌词后缀\", \"requires\": [\"lyrics\"], \"suffixes\": [\"karaoke.lrc\"], \"version\": \"0.6.0\"}"
+    },
+    {
+      "id": "track-inspector",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 3,
+      "commit": "92b6b66c1c6f12c8c85c241aa93c393d5d4a340e",
+      "path": "releases/4c3539bc01be749edf716767d1b05da9ee510873/portable/track-inspector.sbp",
+      "sha256": "a5fbb7a9e4a933a9009e92c517a77caa00af656cc38739fc34ce3af3f4073d6a",
+      "manifest": "{\"api\": 1, \"description\": \"为侧栏、歌曲菜单、播放页和设置添加入口。需 JavaScript 引擎，完全离线。\", \"files\": {\"main.js\": \"f6f9d237ffa4b615c642b59ea37d92443c0ae580ecd246b4deb458e947445aac\"}, \"hooks\": [\"app.ready\", \"track.changed\", \"queue.changed\", \"playback.play\", \"playback.pause\", \"lyrics.loaded\"], \"id\": \"track-inspector\", \"kind\": \"js-ui\", \"name\": \"曲目信息卡\", \"placements\": [{\"id\": \"now\", \"target\": \"sidebar\", \"title\": \"正在听\"}, {\"id\": \"metadata\", \"target\": \"track\", \"title\": \"曲目信息\"}, {\"id\": \"playback\", \"target\": \"player\", \"title\": \"播放详情\"}, {\"id\": \"library\", \"target\": \"settings\", \"title\": \"资料库概览\"}], \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
+    }
+  ]
+}

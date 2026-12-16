@@ -20,3 +20,7 @@ python catalog.py --verify
 每个 ID 绑定一个作者仓库。每个版本使用 X.Y.Z，revision 为同版本下递增的构建号，各平台独立添加。已收录记录保持不可变。客户端先检查兼容性，再按版本数字与构建号选择最新可用包。保留原始 manifest 字符串可核对原生清单指纹。仓库、提交号和路径共同锁定发行文件，摘要不能代替作者审核。
 
 索引不托管插件文件。兼容旧版的手动安装方式见[发行包](https://github.com/ZUENS2020/SideBStudio/releases)。历史 v1 目录可在 [迁移前快照](https://github.com/ZUENS2020/SideB-Plugins/tree/d3f600c495252c0106dd9fd40396276c63a601c5) 查看。
+
+## 下架记录
+
+客户端只读取 index.json。已下架的 SDK 示例留在 retired.json 供历史版本核验，其 ID 保留，不参与市场搜索、安装和更新。测试夹具只在开发环境生成。

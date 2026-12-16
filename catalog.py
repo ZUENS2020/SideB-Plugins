@@ -107,7 +107,11 @@ def main():
     base = read(args.base) if args.base else []
     if args.add:
         items.append(entry(*args.add, download(*args.add), items))
-    check(items, base)
+    retired = read(ROOT / "retired.json")
+    inactive = {i["id"] for i in retired}
+    require(not any(i["id"] in inactive | {"qa-timed","domain-example"} for i in items),
+            "test and retired packages cannot be listed")
+    check(items + retired, base)
     if args.verify:
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(verify, [i for i in items if i not in base]))

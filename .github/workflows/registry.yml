@@ -17,6 +17,7 @@ jobs:
         run: |
           git show "$BASE:index.json" > "$RUNNER_TEMP/base.json"
           git show "$BASE:catalog.py" > verify_base.py
+          git diff --exit-code "$BASE" HEAD -- retired.json
           python -I verify_base.py --base "$RUNNER_TEMP/base.json" --verify
       - name: Audit all package checksums
         if: github.event_name != 'pull_request'
