@@ -166,5 +166,9 @@
   {
     "sha256": "74c632314f5b0d719a7262bf6d1452613de4581e3ad4105a60cf71ce661d3956",
     "manifest": "{\"api\":1,\"description\":\"按时间匹配本地译文和来源中的双语行。支持 .t.lrc 等译文文件。\",\"files\":{\"worker.exe\":\"9c20ddd969c3ddafa7b2178d54c1fc83550459e2d139988da79428add69567ee\"},\"id\":\"translation\",\"kind\":\"translation\",\"name\":\"双语译文\",\"platforms\":[\"windows-x86_64\"],\"requires\":[\"lyrics\"],\"suffixes\":[\"t.lrc\",\"trans.lrc\",\"translated.lrc\"],\"version\":\"0.6.0\"}"
+  },
+  {
+    "sha256": "afabb8a261efe7e322f322733851d58f4f5926d5748026813c5d543396e1976b",
+    "manifest": "{\"api\": 1, \"appearance\": {\"accent\": 6571212, \"canvas\": 16645119, \"heading\": \"今日精选\", \"radius\": 25, \"sidebar\": 15789306, \"sidebar_width\": 230, \"tile_width\": 208}, \"description\": \"淡紫色侧栏与主页快捷面板。仅打开面板时运行脚本。\", \"files\": {\"main.js\": \"6d1908ddf06065fcf34f54d3c6163c477114eca5435c9159db8455259f13e9d3\"}, \"id\": \"iris\", \"kind\": \"js-ui\", \"name\": \"鸢尾 · 听歌面板\", \"placements\": [{\"id\": \"desk\", \"target\": \"home\", \"title\": \"听歌面板\"}, {\"id\": \"card\", \"target\": \"sidebar\", \"title\": \"听歌面板\"}], \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
   }
 ]

@@ -8,7 +8,7 @@
 |---|---|
 | 本地音频 | NCM、FFmpeg 转码 |
 | 歌词 | 本地歌词、译文对齐、网易云导出文件、LRCLIB 时间轴、自定义歌词后缀和逐行 JSON |
-| 扩展 | JavaScript 引擎、查找同一艺人、曲目信息卡 |
+| 扩展 | JavaScript 引擎、查找同一艺人、曲目信息卡、鸢尾主题和听歌面板 |
 | Windows x64 | VST3 效果器 |
 
 插件默认没有网络授权。安装 LRCLIB 后需在客户端单独允许 lrclib.net。FFmpeg 插件需要系统提供 ffmpeg 与 ffprobe。
