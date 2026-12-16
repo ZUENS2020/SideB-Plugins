@@ -170,5 +170,9 @@
   {
     "sha256": "afabb8a261efe7e322f322733851d58f4f5926d5748026813c5d543396e1976b",
     "manifest": "{\"api\": 1, \"appearance\": {\"accent\": 6571212, \"canvas\": 16645119, \"heading\": \"今日精选\", \"radius\": 25, \"sidebar\": 15789306, \"sidebar_width\": 230, \"tile_width\": 208}, \"description\": \"淡紫色侧栏与主页快捷面板。仅打开面板时运行脚本。\", \"files\": {\"main.js\": \"6d1908ddf06065fcf34f54d3c6163c477114eca5435c9159db8455259f13e9d3\"}, \"id\": \"iris\", \"kind\": \"js-ui\", \"name\": \"鸢尾 · 听歌面板\", \"placements\": [{\"id\": \"desk\", \"target\": \"home\", \"title\": \"听歌面板\"}, {\"id\": \"card\", \"target\": \"sidebar\", \"title\": \"听歌面板\"}], \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
+  },
+  {
+    "sha256": "ddd3519c2e9b73c45826cf6bfa294454c261a08faba598b85d466d1f5c40cb8e",
+    "manifest": "{\"api\": 1, \"appearance\": {\"accent\": 6571212, \"canvas\": 16645119, \"heading\": \"今日精选\", \"radius\": 25, \"sidebar\": 15789306, \"sidebar_width\": 230, \"tile_width\": 208}, \"description\": \"淡紫色侧栏与主页快捷面板。仅打开面板时运行脚本。\", \"files\": {\"main.js\": \"9e9c4e84479b870d892ee06b5aee581072321ee72b42f7ec3e2f7811209b3925\"}, \"id\": \"iris\", \"kind\": \"js-ui\", \"name\": \"鸢尾 · 听歌面板\", \"placements\": [{\"id\": \"desk\", \"target\": \"home\", \"title\": \"听歌面板\"}, {\"id\": \"card\", \"target\": \"sidebar\", \"title\": \"听歌面板\"}], \"requires\": [\"javascript\"], \"version\": \"1.1.0\"}"
   }
 ]
