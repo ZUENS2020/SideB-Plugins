@@ -1,24 +1,22 @@
-# Side B · 插件市场
+# Side B · 插件索引
 
-[播放器](https://github.com/ZUENS2020/SideBStudio) · [开发文档](https://github.com/ZUENS2020/SideBStudio/blob/main/sdk/README.md) · [机器可读索引](index.json)
+[播放器](https://github.com/ZUENS2020/SideBStudio) · [官方插件](https://github.com/ZUENS2020/SideB-Official-Plugins) · [基础合集](https://github.com/ZUENS2020/SideB-Essentials) · [索引](index.json)
 
-在 Side B 打开「设置 → 插件 → 插件市场」，选择需要的功能。市场入口需要支持市场的新客户端。使用旧版本时，可从[对应版本的插件压缩包](https://github.com/ZUENS2020/SideBStudio/releases)中选择 .sbp 从文件安装。
+插件作者维护自己的公开 GitHub 仓库。在 Side B 打开「设置 → 插件 → 插件市场」时，播放器读取这份索引。点击安装后才从作者的指定提交下载一个 .sbp，检查 SHA-256、清单、平台与本地原生信任记录。安装不授予网络访问权限。
 
-| 功能 | 插件 |
-|---|---|
-| 本地音频 | NCM、FFmpeg 转码 |
-| 歌词 | 本地歌词、译文对齐、网易云导出文件、LRCLIB 时间轴、自定义歌词后缀和逐行 JSON |
-| 扩展 | JavaScript 引擎、查找同一艺人、曲目信息卡、鸢尾主题和听歌面板 |
-| Windows x64 | VST3 效果器 |
+## 提交插件
 
-插件默认没有网络授权。安装 LRCLIB 后需在客户端单独允许 lrclib.net。FFmpeg 插件需要系统提供 ffmpeg 与 ffprobe。
+1. 在作者仓库中提交 .sbp。用 git rev-parse HEAD 取得已推送的完整 40 位小写提交号。包需由 Git 直接托管，不能是 LFS 指针、标签或浮动分支。
+2. Fork 本仓库，在根目录运行下面的命令。替换示例的作者、仓库、提交号与路径。
+3. 提交 index.json 并发起 PR，附上源码、功能、许可、权限用途和测试说明。维护者需要核对发布者身份、源码与包的对应关系。CI 不执行插件。
 
-## 发布与校验
+~~~sh
+python catalog.py --add OWNER/REPO FULL_COMMIT_SHA dist/plugin.sbp
+python catalog.py --verify
+~~~
 
-本仓库存放 Side B 项目构建的插件。索引内的 manifest 为原始清单字符串，sha256 对应 packages 目录下以摘要命名的 .sbp。旧平台构建保留，客户端只接受匹配当前版本信任清单的原生包。无 Python 或 Node 运行时。
+## 版本规则
 
-维护者在审核来源后运行 `python catalog.py <插件包或发行版插件 ZIP> ...`，将索引与包一起提交。原生包必须与对应播放器同一批构建。插件市场不会读取曲库、音频或用户账号。
+每个 ID 绑定一个作者仓库。每个版本使用 X.Y.Z，revision 为同版本下递增的构建号，各平台独立添加。已收录记录保持不可变。客户端先检查兼容性，再按版本数字与构建号选择最新可用包。保留原始 manifest 字符串可核对原生清单指纹。仓库、提交号和路径共同锁定发行文件，摘要不能代替作者审核。
 
-## 鸢尾界面示例
-
-在支持市场的客户端启用 JavaScript 引擎，并安装「鸢尾 · 听歌面板」。它提供配色、侧栏尺寸、首页卡片圆角及自定义主页入口。点击听歌面板后才运行脚本。进度与音量通过原生滑杆绑定，不需要脚本定时刷新。
+索引不托管插件文件。兼容旧版的手动安装方式见[发行包](https://github.com/ZUENS2020/SideBStudio/releases)。历史 v1 目录可在 [迁移前快照](https://github.com/ZUENS2020/SideB-Plugins/tree/d3f600c495252c0106dd9fd40396276c63a601c5) 查看。

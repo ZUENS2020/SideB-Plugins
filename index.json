@@ -1,178 +1,445 @@
-[
-  {
-    "sha256": "65b67cf38af9739dcc6a3d1ffd567f269ee3349b0fec7e8038f3eb4887a1145f",
-    "manifest": "{\"api\":1,\"description\":\"读取本地导出的网易云歌词 JSON，优先取逐字时间。译文由对齐插件处理。\",\"files\":{\"worker\":\"1add14f7b94097be1a9bba347e799273be01d59775194982f714d0bc270d9aa9\"},\"id\":\"cloudmusic\",\"kind\":\"lyrics\",\"name\":\"网易云歌词导入\",\"platforms\":[\"linux-x86_64\"],\"priority\":5,\"suffixes\":[\"netease.json\",\"cloudmusic.json\",\"ncm.json\",\"yrc.json\",\"json\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "519d6d7383493587454e1345f7a1f9498ceda5416e7d79c00e85b689f5786c0d",
-    "manifest": "{\"api\":1,\"description\":\"播放时转换为音频流，保留原文件。需要系统安装 FFmpeg 和 ffprobe。\",\"extensions\":[\"opus\",\"wma\",\"ape\",\"wv\",\"tta\",\"mpc\",\"ac3\",\"dts\",\"dsf\",\"dff\",\"webm\",\"mka\",\"amr\",\"aac\",\"ogg\",\"oga\",\"flac\",\"mp3\",\"mp2\",\"m4a\",\"wav\",\"wavpack\",\"alac\",\"aif\",\"aiff\",\"caf\",\"mp4\",\"tak\",\"m4b\"],\"fallback\":true,\"files\":{\"worker\":\"c007d03dc8b7429298e27437f4e918d21105be015cffdbfba32120b368b37fc2\"},\"id\":\"converter\",\"kind\":\"decoder\",\"name\":\"FFmpeg 转码\",\"platforms\":[\"linux-x86_64\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "429d229742ef533e7ee95789015c15fc2092c08e8c13fbd787e7117f53eff855",
-    "manifest": "{\"api\": 1, \"description\": \"在设置的脚本页手动运行，列出曲库中相同艺人的歌曲。\", \"files\": {\"main.js\": \"880076e167464e26f90c2e1d6574abf78e65039edfddd0b24c329acb2efcda9d\"}, \"id\": \"find-artist\", \"kind\": \"js-command\", \"name\": \"查找同一艺人\", \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
-  },
-  {
-    "sha256": "f77908429b821ef2a607b35971340a87aef5479141fd57404898ddfc691ec94b",
-    "manifest": "{\"api\":1,\"description\":\"运行独立安装的命令和歌词插件。默认离线，访问域名需逐项授权。\",\"files\":{\"worker\":\"be4837befd799231d6ffa07db7fc197380b7f2e13be5a3318e216949dd055361\"},\"id\":\"javascript\",\"kind\":\"javascript\",\"name\":\"JavaScript 引擎\",\"platforms\":[\"linux-x86_64\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "a01abf0d382d4d9572f8aad44be91b17b6ef115062fe013c42d58cdfc1d504f6",
-    "manifest": "{\"api\": 1, \"description\": \"读取同名 .lines.lyrics.json 文件中的时间、歌词与译文。\", \"files\": {\"main.js\": \"655fca58c6f98c1aba1317804d6e6f057809a223d52e188eae2308027ad88793\"}, \"id\": \"lines-json\", \"kind\": \"js-lyrics\", \"name\": \"逐行歌词示例\", \"requires\": [\"javascript\"], \"suffixes\": [\"lines.lyrics.json\"], \"version\": \"1.0.0\"}"
-  },
-  {
-    "sha256": "d0067bb9831f9e857814c34e6bce749b3b0dc66ee72927c94994727808261d17",
-    "manifest": "{\"api\": 1, \"description\": \"把同名 .karaoke.lrc 文件交给已启用的本地歌词插件。\", \"files\": {}, \"id\": \"local-karaoke\", \"kind\": \"sidecar\", \"name\": \"自定义歌词后缀\", \"requires\": [\"lyrics\"], \"suffixes\": [\"karaoke.lrc\"], \"version\": \"0.6.0\"}"
-  },
-  {
-    "sha256": "9e43ff695a15533111221d879507a14b4b15bc9fce041b53720d90f8965d520c",
-    "manifest": "{\"api\": 1, \"description\": \"授权后仅为当前播放或打开的歌曲匹配缺失的同步歌词。仅向 lrclib.net 查询曲名和歌手，在本地核对时长与专辑。需要 JavaScript 引擎和单独联网授权。\", \"domains\": [\"lrclib.net\"], \"files\": {\"main.js\": \"d588225d6af21b3fefd3c4f311737b7e259e07f622e0f315c99d98d439b29593\"}, \"id\": \"lrclib\", \"kind\": \"js-provider\", \"name\": \"LRCLIB 同步歌词\", \"requires\": [\"javascript\"], \"version\": \"1.1.1\"}"
-  },
-  {
-    "sha256": "a0865d1cfda70ca25138613d9c681a0062f21affbf58e6774376f56dfb5f1d92",
-    "manifest": "{\"api\":1,\"description\":\"自动匹配 LRC、YRC、TTML、内嵌歌词与 MP3 多语言同步歌词。支持指定歌词目录。\",\"files\":{\"worker\":\"48f18a70395ae84fc7b4e87a36495e930cc631758913cdea2d02e583761a1c26\"},\"id\":\"lyrics\",\"kind\":\"lyrics\",\"name\":\"本地歌词\",\"platforms\":[\"linux-x86_64\"],\"priority\":10,\"suffixes\":[\"ttml\",\"yrc\",\"lrc\"],\"version\":\"0.6.1\"}"
-  },
-  {
-    "sha256": "22557a3802c7a169afab32a8e7859f7479cfeb0cbb4bbaa493e2e5452fe033b8",
-    "manifest": "{\"api\":1,\"description\":\"在独立进程读取本地 NCM 的曲目信息、封面与音频。\",\"extensions\":[\"ncm\"],\"files\":{\"worker\":\"4a1401b53671feee7ecfb5a34b1dda170a7f1d0aa9826618441078a89cd9fc8e\"},\"id\":\"ncm\",\"kind\":\"decoder\",\"name\":\"NCM 音频\",\"platforms\":[\"linux-x86_64\"],\"priority\":40,\"probe_batch\":true,\"skip_with_marker\":{\"cloudmusic.exe\":\"resource\"},\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "3f1d867d28c3a67eb6399fa062f9d1abbd3ee3b96be1c613cbc4a1fdbe131734",
-    "manifest": "{\"api\": 1, \"description\": \"为侧栏、歌曲菜单、播放页和设置添加入口。需 JavaScript 引擎，完全离线。\", \"files\": {\"main.js\": \"f6f9d237ffa4b615c642b59ea37d92443c0ae580ecd246b4deb458e947445aac\"}, \"hooks\": [\"app.ready\", \"track.changed\", \"queue.changed\", \"playback.play\", \"playback.pause\", \"lyrics.loaded\"], \"id\": \"track-inspector\", \"kind\": \"js-ui\", \"name\": \"曲目信息卡\", \"placements\": [{\"id\": \"now\", \"target\": \"sidebar\", \"title\": \"正在听\"}, {\"id\": \"metadata\", \"target\": \"track\", \"title\": \"曲目信息\"}, {\"id\": \"playback\", \"target\": \"player\", \"title\": \"播放详情\"}, {\"id\": \"library\", \"target\": \"settings\", \"title\": \"资料库概览\"}], \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
-  },
-  {
-    "sha256": "e864478250aa355a22841fe9a6d96dfab0b7df334b8347b07d3256feb98e9fbe",
-    "manifest": "{\"api\":1,\"description\":\"按时间匹配本地译文和来源中的双语行。支持 .t.lrc 等译文文件。\",\"files\":{\"worker\":\"1d4cdba8e1eea75bce2bf7c05adcf87126dd7f100d190f8250abf3df76fe4f2f\"},\"id\":\"translation\",\"kind\":\"translation\",\"name\":\"双语译文\",\"platforms\":[\"linux-x86_64\"],\"requires\":[\"lyrics\"],\"suffixes\":[\"t.lrc\",\"trans.lrc\",\"translated.lrc\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "10a904dbd402b05271398e6d96ef4f9861b08c53ad0ca67204d15ada9e03352e",
-    "manifest": "{\"api\":1,\"description\":\"读取本地导出的网易云歌词 JSON，优先取逐字时间。译文由对齐插件处理。\",\"files\":{\"worker\":\"cd129ac206dcc08501ebda91d743070850418718ea362cb3abaf756d9e941209\"},\"id\":\"cloudmusic\",\"kind\":\"lyrics\",\"name\":\"网易云歌词导入\",\"platforms\":[\"macos-aarch64\"],\"priority\":5,\"suffixes\":[\"netease.json\",\"cloudmusic.json\",\"ncm.json\",\"yrc.json\",\"json\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "130f41c5c7fd3a2366421bc396aaefec0a47803de1b25fe880d4ba2c31733c73",
-    "manifest": "{\"api\":1,\"description\":\"播放时转换为音频流，保留原文件。需要系统安装 FFmpeg 和 ffprobe。\",\"extensions\":[\"opus\",\"wma\",\"ape\",\"wv\",\"tta\",\"mpc\",\"ac3\",\"dts\",\"dsf\",\"dff\",\"webm\",\"mka\",\"amr\",\"aac\",\"ogg\",\"oga\",\"flac\",\"mp3\",\"mp2\",\"m4a\",\"wav\",\"wavpack\",\"alac\",\"aif\",\"aiff\",\"caf\",\"mp4\",\"tak\",\"m4b\"],\"fallback\":true,\"files\":{\"worker\":\"49ec1afb5825dfca54e19e13999c6892d86001bdf2f26695e0df9bff547ff88a\"},\"id\":\"converter\",\"kind\":\"decoder\",\"name\":\"FFmpeg 转码\",\"platforms\":[\"macos-aarch64\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "87b392d780bfeb279f9b639d56644a51115bb411a54913bcde2204251dc450c5",
-    "manifest": "{\"api\":1,\"description\":\"运行独立安装的命令和歌词插件。默认离线，访问域名需逐项授权。\",\"files\":{\"worker\":\"e691b44275cf93e9e5306f6effb7dd98ee5e692c525b4c9e9187660cad00d197\"},\"id\":\"javascript\",\"kind\":\"javascript\",\"name\":\"JavaScript 引擎\",\"platforms\":[\"macos-aarch64\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "d93b70dee7a347154241c6d83909d600d4f9fac7e484a21baf2505e6853fecb1",
-    "manifest": "{\"api\":1,\"description\":\"自动匹配 LRC、YRC、TTML、内嵌歌词与 MP3 多语言同步歌词。支持指定歌词目录。\",\"files\":{\"worker\":\"a1c9600f358172fbe7bb2711c18aff6840dd8a64d66f63493ef62ab786a21c08\"},\"id\":\"lyrics\",\"kind\":\"lyrics\",\"name\":\"本地歌词\",\"platforms\":[\"macos-aarch64\"],\"priority\":10,\"suffixes\":[\"ttml\",\"yrc\",\"lrc\"],\"version\":\"0.6.1\"}"
-  },
-  {
-    "sha256": "2ae8536d9b4109512acb1eb070e3c4a30c680bbc515161760db0d5b395317b11",
-    "manifest": "{\"api\":1,\"description\":\"在独立进程读取本地 NCM 的曲目信息、封面与音频。\",\"extensions\":[\"ncm\"],\"files\":{\"worker\":\"157150cd6256c670aa720755a24b1654b47662487550af27e63aa66c6f41978a\"},\"id\":\"ncm\",\"kind\":\"decoder\",\"name\":\"NCM 音频\",\"platforms\":[\"macos-aarch64\"],\"priority\":40,\"probe_batch\":true,\"skip_with_marker\":{\"cloudmusic.exe\":\"resource\"},\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "788e1b9f929b8bc71d7ff7a30a1832073f72f74b0005a96d27f9fdd15476228c",
-    "manifest": "{\"api\":1,\"description\":\"按时间匹配本地译文和来源中的双语行。支持 .t.lrc 等译文文件。\",\"files\":{\"worker\":\"1d245ac9631d26fc2a349569c8632c0f48b63f737c9ca9cf2d085e4c26309917\"},\"id\":\"translation\",\"kind\":\"translation\",\"name\":\"双语译文\",\"platforms\":[\"macos-aarch64\"],\"requires\":[\"lyrics\"],\"suffixes\":[\"t.lrc\",\"trans.lrc\",\"translated.lrc\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "553ddd386ee8080416d1325cebcbc3703fa409887fb5692a09d12117faef69c8",
-    "manifest": "{\"api\":1,\"description\":\"读取本地导出的网易云歌词 JSON，优先取逐字时间。译文由对齐插件处理。\",\"files\":{\"worker\":\"3cc18fed332fe0e47fef2ce52cdbe516ff4c8ad393083fb525db611891679377\"},\"id\":\"cloudmusic\",\"kind\":\"lyrics\",\"name\":\"网易云歌词导入\",\"platforms\":[\"macos-x86_64\"],\"priority\":5,\"suffixes\":[\"netease.json\",\"cloudmusic.json\",\"ncm.json\",\"yrc.json\",\"json\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "c3952b46088a6af626a3409feee8b292802e32e7f282fccbb81f5c192569f6e9",
-    "manifest": "{\"api\":1,\"description\":\"播放时转换为音频流，保留原文件。需要系统安装 FFmpeg 和 ffprobe。\",\"extensions\":[\"opus\",\"wma\",\"ape\",\"wv\",\"tta\",\"mpc\",\"ac3\",\"dts\",\"dsf\",\"dff\",\"webm\",\"mka\",\"amr\",\"aac\",\"ogg\",\"oga\",\"flac\",\"mp3\",\"mp2\",\"m4a\",\"wav\",\"wavpack\",\"alac\",\"aif\",\"aiff\",\"caf\",\"mp4\",\"tak\",\"m4b\"],\"fallback\":true,\"files\":{\"worker\":\"22bf94cdcdb8eb2a6694b76094a475dfe553114d791842408e6d38f95367a051\"},\"id\":\"converter\",\"kind\":\"decoder\",\"name\":\"FFmpeg 转码\",\"platforms\":[\"macos-x86_64\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "bedfd6d258133d058158c6967a002bbe2c30172e1265d278a28b08b42a04745a",
-    "manifest": "{\"api\":1,\"description\":\"运行独立安装的命令和歌词插件。默认离线，访问域名需逐项授权。\",\"files\":{\"worker\":\"90691f71830786da7e6ab53f1a232cd5128c401dfb7a85de085cb46e92d7e3a7\"},\"id\":\"javascript\",\"kind\":\"javascript\",\"name\":\"JavaScript 引擎\",\"platforms\":[\"macos-x86_64\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "54c60203ea32e1f282d086d511590e3c86d5a940d9bde869985f4983aa67a423",
-    "manifest": "{\"api\":1,\"description\":\"自动匹配 LRC、YRC、TTML、内嵌歌词与 MP3 多语言同步歌词。支持指定歌词目录。\",\"files\":{\"worker\":\"0bfc9b6f5205d3dee5199070f7cc3b119f18ce3c504cc7b6ef226e8c53388332\"},\"id\":\"lyrics\",\"kind\":\"lyrics\",\"name\":\"本地歌词\",\"platforms\":[\"macos-x86_64\"],\"priority\":10,\"suffixes\":[\"ttml\",\"yrc\",\"lrc\"],\"version\":\"0.6.1\"}"
-  },
-  {
-    "sha256": "9453f085c490ceb6c80f66c6ca6111b3b2d3c753d6d625e44a893267f721c78d",
-    "manifest": "{\"api\":1,\"description\":\"在独立进程读取本地 NCM 的曲目信息、封面与音频。\",\"extensions\":[\"ncm\"],\"files\":{\"worker\":\"21d72c27d5a32a9dc4fce453f71fce3c6420a529fcc53cb4de69a3edcd3ba122\"},\"id\":\"ncm\",\"kind\":\"decoder\",\"name\":\"NCM 音频\",\"platforms\":[\"macos-x86_64\"],\"priority\":40,\"probe_batch\":true,\"skip_with_marker\":{\"cloudmusic.exe\":\"resource\"},\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "4f4992111bbffb9ff1d0563599a186fc53d7a36ff07818130009e287fc6c6000",
-    "manifest": "{\"api\":1,\"description\":\"按时间匹配本地译文和来源中的双语行。支持 .t.lrc 等译文文件。\",\"files\":{\"worker\":\"e0a6cdfeadb1ac872ad8d7a239e5a39efff4ec8492f6d6ec8496c5654290f681\"},\"id\":\"translation\",\"kind\":\"translation\",\"name\":\"双语译文\",\"platforms\":[\"macos-x86_64\"],\"requires\":[\"lyrics\"],\"suffixes\":[\"t.lrc\",\"trans.lrc\",\"translated.lrc\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "5ffcfd3d5273546a75ea57c963289de2cac250d03ab5653a755d09bada2052e3",
-    "manifest": "{\"api\":1,\"description\":\"读取本地导出的网易云歌词 JSON，优先取逐字时间。译文由对齐插件处理。\",\"files\":{\"worker.exe\":\"c2833a6006ac609b419d346d312e64b02c8f1054670147f53c4f449d8cecc2d8\"},\"id\":\"cloudmusic\",\"kind\":\"lyrics\",\"name\":\"网易云歌词导入\",\"platforms\":[\"windows-x86_64\"],\"priority\":5,\"suffixes\":[\"netease.json\",\"cloudmusic.json\",\"ncm.json\",\"yrc.json\",\"json\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "a8292b3089d279d501b40079443effceaee7eeac67b2f2dbcbdde6d0203d21de",
-    "manifest": "{\"api\":1,\"description\":\"播放时转换为音频流，保留原文件。需要系统安装 FFmpeg 和 ffprobe。\",\"extensions\":[\"opus\",\"wma\",\"ape\",\"wv\",\"tta\",\"mpc\",\"ac3\",\"dts\",\"dsf\",\"dff\",\"webm\",\"mka\",\"amr\",\"aac\",\"ogg\",\"oga\",\"flac\",\"mp3\",\"mp2\",\"m4a\",\"wav\",\"wavpack\",\"alac\",\"aif\",\"aiff\",\"caf\",\"mp4\",\"tak\",\"m4b\"],\"fallback\":true,\"files\":{\"worker.exe\":\"bc5583460f0a459188110c4c43c027d17b40a398656ab2f76a9fd51a4891e84d\"},\"id\":\"converter\",\"kind\":\"decoder\",\"name\":\"FFmpeg 转码\",\"platforms\":[\"windows-x86_64\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "6463413acb711ddff2c7f42419c7d20e1d8db007a3a7c18c6b0dab881ac65aa6",
-    "manifest": "{\"api\":1,\"description\":\"Windows x64 隔离宿主，从数据目录的 effects 文件夹读取立体声效果器。\",\"files\":{\"side-b-fx.exe\":\"e713856adf78497b91683a63c9cdf6d1196dfa334e56860d97d0aefd7bc4b96c\",\"worker.exe\":\"c5c21e2200f417b046f332df200a3c54fe45984ba02c1699a0872516425d0ae4\"},\"id\":\"effects\",\"kind\":\"effects\",\"name\":\"VST3 效果器\",\"platforms\":[\"windows-x86_64\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "536c25e0e6cf3da0a79003228602462579126887daeb3d2129e35a60b7006eba",
-    "manifest": "{\"api\": 1, \"description\": \"在设置的脚本页手动运行，列出曲库中相同艺人的歌曲。\", \"files\": {\"main.js\": \"a586debee98bc254eb8b3e9e6431576644b6b7f99d054712727cc678e47584da\"}, \"id\": \"find-artist\", \"kind\": \"js-command\", \"name\": \"查找同一艺人\", \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
-  },
-  {
-    "sha256": "92230a723782575abd1201c34dc80f55754680c1efceef70a0d8d50e3a0e5ab6",
-    "manifest": "{\"api\":1,\"description\":\"运行独立安装的命令和歌词插件。默认离线，访问域名需逐项授权。\",\"files\":{\"worker.exe\":\"1f229e3c1ec6565cca4c0fdc6e2f543199fb38d9dd0563926fffdb5bb0461087\"},\"id\":\"javascript\",\"kind\":\"javascript\",\"name\":\"JavaScript 引擎\",\"platforms\":[\"windows-x86_64\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "6c149df9884fc19d97a52bee9cc12e9a37a25bc7068d44ff2b1db3b5c24031b2",
-    "manifest": "{\"api\": 1, \"description\": \"读取同名 .lines.lyrics.json 文件中的时间、歌词与译文。\", \"files\": {\"main.js\": \"21904343544e50476ebb399ccc8cb58b35309dd43e705a64cd8ba03cb66aea7f\"}, \"id\": \"lines-json\", \"kind\": \"js-lyrics\", \"name\": \"逐行歌词示例\", \"requires\": [\"javascript\"], \"suffixes\": [\"lines.lyrics.json\"], \"version\": \"1.0.0\"}"
-  },
-  {
-    "sha256": "617718595acff0d2805e3d6930bf6c5b5ebd85ec783486384452cdea0a6dc29c",
-    "manifest": "{\"api\": 1, \"description\": \"授权后仅为当前播放或打开的歌曲匹配缺失的同步歌词。仅向 lrclib.net 查询曲名和歌手，在本地核对时长与专辑。需要 JavaScript 引擎和单独联网授权。\", \"domains\": [\"lrclib.net\"], \"files\": {\"main.js\": \"ae9cc86f160af9d7159b451ad0040b401262a4f93974512ed1aef3f12f5682fb\"}, \"id\": \"lrclib\", \"kind\": \"js-provider\", \"name\": \"LRCLIB 同步歌词\", \"requires\": [\"javascript\"], \"version\": \"1.1.1\"}"
-  },
-  {
-    "sha256": "472933b162014c724b4a3935a6278f0f3b2e315f07f9c7714616a5b2ae43cd28",
-    "manifest": "{\"api\":1,\"description\":\"自动匹配 LRC、YRC、TTML、内嵌歌词与 MP3 多语言同步歌词。支持指定歌词目录。\",\"files\":{\"worker.exe\":\"95113fc5b4274a2a0579589c4232c068c9cdc748f42f0593a3e520e8e5bdf9d6\"},\"id\":\"lyrics\",\"kind\":\"lyrics\",\"name\":\"本地歌词\",\"platforms\":[\"windows-x86_64\"],\"priority\":10,\"suffixes\":[\"ttml\",\"yrc\",\"lrc\"],\"version\":\"0.6.1\"}"
-  },
-  {
-    "sha256": "13e5b93196e2e5fcfc85319d26869ce5ac1a66482d0f1d2fbc5012ee6f5efd81",
-    "manifest": "{\"api\":1,\"description\":\"在独立进程读取本地 NCM 的曲目信息、封面与音频。\",\"extensions\":[\"ncm\"],\"files\":{\"worker.exe\":\"93bfe1c9bc1d55531c1d0623ed80edb4ed99d56c2618329e1724644b7cb7cecf\"},\"id\":\"ncm\",\"kind\":\"decoder\",\"name\":\"NCM 音频\",\"platforms\":[\"windows-x86_64\"],\"priority\":40,\"probe_batch\":true,\"skip_with_marker\":{\"cloudmusic.exe\":\"resource\"},\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "36851c254bce6bffb1ff9fba2cf8d1c54e78b6e00d96259b030e26dff9fc7d0c",
-    "manifest": "{\"api\": 1, \"description\": \"为侧栏、歌曲菜单、播放页和设置添加入口。需 JavaScript 引擎，完全离线。\", \"files\": {\"main.js\": \"b5a681428d2916eb339a7a654aa72336a3e487f4cca4af150e531d89b68fa122\"}, \"hooks\": [\"app.ready\", \"track.changed\", \"queue.changed\", \"playback.play\", \"playback.pause\", \"lyrics.loaded\"], \"id\": \"track-inspector\", \"kind\": \"js-ui\", \"name\": \"曲目信息卡\", \"placements\": [{\"id\": \"now\", \"target\": \"sidebar\", \"title\": \"正在听\"}, {\"id\": \"metadata\", \"target\": \"track\", \"title\": \"曲目信息\"}, {\"id\": \"playback\", \"target\": \"player\", \"title\": \"播放详情\"}, {\"id\": \"library\", \"target\": \"settings\", \"title\": \"资料库概览\"}], \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
-  },
-  {
-    "sha256": "ccbcc9fbafb6fe4f2cb0f1610463b588afa6cb7c5899ecba2de018fa9975dd57",
-    "manifest": "{\"api\":1,\"description\":\"按时间匹配本地译文和来源中的双语行。支持 .t.lrc 等译文文件。\",\"files\":{\"worker.exe\":\"1c9e2a885b1f29df207570973ee714e0dbc2caecb4c897c3e2662e966102660d\"},\"id\":\"translation\",\"kind\":\"translation\",\"name\":\"双语译文\",\"platforms\":[\"windows-x86_64\"],\"requires\":[\"lyrics\"],\"suffixes\":[\"t.lrc\",\"trans.lrc\",\"translated.lrc\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "72f30a433cd8e41429bb304522fedfe8704cba67d741867f93339997f627c76c",
-    "manifest": "{\"api\":1,\"description\":\"读取本地导出的网易云歌词 JSON，优先取逐字时间。译文由对齐插件处理。\",\"files\":{\"worker.exe\":\"60471d922cfe165270fba24c0f6ad2802422a73c6f994ec1f5e424eab414de76\"},\"id\":\"cloudmusic\",\"kind\":\"lyrics\",\"name\":\"网易云歌词导入\",\"platforms\":[\"windows-x86_64\"],\"priority\":5,\"suffixes\":[\"netease.json\",\"cloudmusic.json\",\"ncm.json\",\"yrc.json\",\"json\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "e40c2dba81248a7aebda18357c52e75c72092ecfb9761bcdd44161f43550621a",
-    "manifest": "{\"api\":1,\"description\":\"播放时转换为音频流，保留原文件。需要系统安装 FFmpeg 和 ffprobe。\",\"extensions\":[\"opus\",\"wma\",\"ape\",\"wv\",\"tta\",\"mpc\",\"ac3\",\"dts\",\"dsf\",\"dff\",\"webm\",\"mka\",\"amr\",\"aac\",\"ogg\",\"oga\",\"flac\",\"mp3\",\"mp2\",\"m4a\",\"wav\",\"wavpack\",\"alac\",\"aif\",\"aiff\",\"caf\",\"mp4\",\"tak\",\"m4b\"],\"fallback\":true,\"files\":{\"worker.exe\":\"8c43f0ea34c43d0f5f55bad047d6d4f80e23c810b71ffe88192667c4360e686b\"},\"id\":\"converter\",\"kind\":\"decoder\",\"name\":\"FFmpeg 转码\",\"platforms\":[\"windows-x86_64\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "b5d5b92b01f9134fe2107c31e354370f1d1ea9b959727349f7d57f876d539877",
-    "manifest": "{\"api\":1,\"description\":\"Windows x64 隔离宿主，从数据目录的 effects 文件夹读取立体声效果器。\",\"files\":{\"side-b-fx.exe\":\"38921a416da07d142550a93bd56a32185fa6246dc0a896563365e812c1d72809\",\"worker.exe\":\"b624c89d83a112e91ecb4a165539068dda651363876ae52d23b6bd2fc562faa1\"},\"id\":\"effects\",\"kind\":\"effects\",\"name\":\"VST3 效果器\",\"platforms\":[\"windows-x86_64\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "cc4271df5581d920e122b811e95f990ce2ffe4c436e75b44fa62f755d33cf323",
-    "manifest": "{\"api\":1,\"description\":\"运行独立安装的命令和歌词插件。默认离线，访问域名需逐项授权。\",\"files\":{\"worker.exe\":\"2ac7791a5b55fdd4fbba745eceaef4361274f0b94b78fdf42ff584980872670c\"},\"id\":\"javascript\",\"kind\":\"javascript\",\"name\":\"JavaScript 引擎\",\"platforms\":[\"windows-x86_64\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "22c8d752d7c6f416c2bc20695e37f26a567a7cff16e9d274bebea5651b347f3a",
-    "manifest": "{\"api\": 1, \"description\": \"授权后仅为当前播放或打开的歌曲匹配缺失的同步歌词。仅向 lrclib.net 查询曲名和歌手，在本地核对时长与专辑。需要 JavaScript 引擎和单独联网授权。\", \"domains\": [\"lrclib.net\"], \"files\": {\"main.js\": \"6e397aa2c147e89636b9ca70ab08039530daf32346a8c91238ff200d583aabac\"}, \"id\": \"lrclib\", \"kind\": \"js-provider\", \"name\": \"LRCLIB 同步歌词\", \"requires\": [\"javascript\"], \"version\": \"1.1.1\"}"
-  },
-  {
-    "sha256": "64108466fd8d5c1a2bcdbf2ba849930fbd464a3fa2838fbd237562659d44f5a1",
-    "manifest": "{\"api\":1,\"description\":\"自动匹配 LRC、YRC、TTML、内嵌歌词与 MP3 多语言同步歌词。支持指定歌词目录。\",\"files\":{\"worker.exe\":\"60cc811b93f5c78647eedaff80d726e711b50779dfc0926875523b120c7e227d\"},\"id\":\"lyrics\",\"kind\":\"lyrics\",\"name\":\"本地歌词\",\"platforms\":[\"windows-x86_64\"],\"priority\":10,\"suffixes\":[\"ttml\",\"yrc\",\"lrc\"],\"version\":\"0.6.1\"}"
-  },
-  {
-    "sha256": "e61d3e336b50bf0ba52c339f651ca070685183e9af30f048d64bfe14ae34ff48",
-    "manifest": "{\"api\":1,\"description\":\"在独立进程读取本地 NCM 的曲目信息、封面与音频。\",\"extensions\":[\"ncm\"],\"files\":{\"worker.exe\":\"ffff2265445966d7226fb552169123ef4f879f8afa42187b0f43dca02ee82bb1\"},\"id\":\"ncm\",\"kind\":\"decoder\",\"name\":\"NCM 音频\",\"platforms\":[\"windows-x86_64\"],\"priority\":40,\"probe_batch\":true,\"skip_with_marker\":{\"cloudmusic.exe\":\"resource\"},\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "74c632314f5b0d719a7262bf6d1452613de4581e3ad4105a60cf71ce661d3956",
-    "manifest": "{\"api\":1,\"description\":\"按时间匹配本地译文和来源中的双语行。支持 .t.lrc 等译文文件。\",\"files\":{\"worker.exe\":\"9c20ddd969c3ddafa7b2178d54c1fc83550459e2d139988da79428add69567ee\"},\"id\":\"translation\",\"kind\":\"translation\",\"name\":\"双语译文\",\"platforms\":[\"windows-x86_64\"],\"requires\":[\"lyrics\"],\"suffixes\":[\"t.lrc\",\"trans.lrc\",\"translated.lrc\"],\"version\":\"0.6.0\"}"
-  },
-  {
-    "sha256": "afabb8a261efe7e322f322733851d58f4f5926d5748026813c5d543396e1976b",
-    "manifest": "{\"api\": 1, \"appearance\": {\"accent\": 6571212, \"canvas\": 16645119, \"heading\": \"今日精选\", \"radius\": 25, \"sidebar\": 15789306, \"sidebar_width\": 230, \"tile_width\": 208}, \"description\": \"淡紫色侧栏与主页快捷面板。仅打开面板时运行脚本。\", \"files\": {\"main.js\": \"6d1908ddf06065fcf34f54d3c6163c477114eca5435c9159db8455259f13e9d3\"}, \"id\": \"iris\", \"kind\": \"js-ui\", \"name\": \"鸢尾 · 听歌面板\", \"placements\": [{\"id\": \"desk\", \"target\": \"home\", \"title\": \"听歌面板\"}, {\"id\": \"card\", \"target\": \"sidebar\", \"title\": \"听歌面板\"}], \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
-  },
-  {
-    "sha256": "ddd3519c2e9b73c45826cf6bfa294454c261a08faba598b85d466d1f5c40cb8e",
-    "manifest": "{\"api\": 1, \"appearance\": {\"accent\": 6571212, \"canvas\": 16645119, \"heading\": \"今日精选\", \"radius\": 25, \"sidebar\": 15789306, \"sidebar_width\": 230, \"tile_width\": 208}, \"description\": \"淡紫色侧栏与主页快捷面板。仅打开面板时运行脚本。\", \"files\": {\"main.js\": \"9e9c4e84479b870d892ee06b5aee581072321ee72b42f7ec3e2f7811209b3925\"}, \"id\": \"iris\", \"kind\": \"js-ui\", \"name\": \"鸢尾 · 听歌面板\", \"placements\": [{\"id\": \"desk\", \"target\": \"home\", \"title\": \"听歌面板\"}, {\"id\": \"card\", \"target\": \"sidebar\", \"title\": \"听歌面板\"}], \"requires\": [\"javascript\"], \"version\": \"1.1.0\"}"
-  }
-]
+{
+  "schema": 2,
+  "packages": [
+    {
+      "id": "cloudmusic",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/cloudmusic/0.6.0/65b67cf38af9739dcc6a3d1ffd567f269ee3349b0fec7e8038f3eb4887a1145f.sbp",
+      "sha256": "65b67cf38af9739dcc6a3d1ffd567f269ee3349b0fec7e8038f3eb4887a1145f",
+      "manifest": "{\"api\":1,\"description\":\"读取本地导出的网易云歌词 JSON，优先取逐字时间。译文由对齐插件处理。\",\"files\":{\"worker\":\"1add14f7b94097be1a9bba347e799273be01d59775194982f714d0bc270d9aa9\"},\"id\":\"cloudmusic\",\"kind\":\"lyrics\",\"name\":\"网易云歌词导入\",\"platforms\":[\"linux-x86_64\"],\"priority\":5,\"suffixes\":[\"netease.json\",\"cloudmusic.json\",\"ncm.json\",\"yrc.json\",\"json\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "converter",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/converter/0.6.0/519d6d7383493587454e1345f7a1f9498ceda5416e7d79c00e85b689f5786c0d.sbp",
+      "sha256": "519d6d7383493587454e1345f7a1f9498ceda5416e7d79c00e85b689f5786c0d",
+      "manifest": "{\"api\":1,\"description\":\"播放时转换为音频流，保留原文件。需要系统安装 FFmpeg 和 ffprobe。\",\"extensions\":[\"opus\",\"wma\",\"ape\",\"wv\",\"tta\",\"mpc\",\"ac3\",\"dts\",\"dsf\",\"dff\",\"webm\",\"mka\",\"amr\",\"aac\",\"ogg\",\"oga\",\"flac\",\"mp3\",\"mp2\",\"m4a\",\"wav\",\"wavpack\",\"alac\",\"aif\",\"aiff\",\"caf\",\"mp4\",\"tak\",\"m4b\"],\"fallback\":true,\"files\":{\"worker\":\"c007d03dc8b7429298e27437f4e918d21105be015cffdbfba32120b368b37fc2\"},\"id\":\"converter\",\"kind\":\"decoder\",\"name\":\"FFmpeg 转码\",\"platforms\":[\"linux-x86_64\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "find-artist",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/find-artist/1.0.0/429d229742ef533e7ee95789015c15fc2092c08e8c13fbd787e7117f53eff855.sbp",
+      "sha256": "429d229742ef533e7ee95789015c15fc2092c08e8c13fbd787e7117f53eff855",
+      "manifest": "{\"api\": 1, \"description\": \"在设置的脚本页手动运行，列出曲库中相同艺人的歌曲。\", \"files\": {\"main.js\": \"880076e167464e26f90c2e1d6574abf78e65039edfddd0b24c329acb2efcda9d\"}, \"id\": \"find-artist\", \"kind\": \"js-command\", \"name\": \"查找同一艺人\", \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "javascript",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/javascript/0.6.0/f77908429b821ef2a607b35971340a87aef5479141fd57404898ddfc691ec94b.sbp",
+      "sha256": "f77908429b821ef2a607b35971340a87aef5479141fd57404898ddfc691ec94b",
+      "manifest": "{\"api\":1,\"description\":\"运行独立安装的命令和歌词插件。默认离线，访问域名需逐项授权。\",\"files\":{\"worker\":\"be4837befd799231d6ffa07db7fc197380b7f2e13be5a3318e216949dd055361\"},\"id\":\"javascript\",\"kind\":\"javascript\",\"name\":\"JavaScript 引擎\",\"platforms\":[\"linux-x86_64\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "lines-json",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/lines-json/1.0.0/a01abf0d382d4d9572f8aad44be91b17b6ef115062fe013c42d58cdfc1d504f6.sbp",
+      "sha256": "a01abf0d382d4d9572f8aad44be91b17b6ef115062fe013c42d58cdfc1d504f6",
+      "manifest": "{\"api\": 1, \"description\": \"读取同名 .lines.lyrics.json 文件中的时间、歌词与译文。\", \"files\": {\"main.js\": \"655fca58c6f98c1aba1317804d6e6f057809a223d52e188eae2308027ad88793\"}, \"id\": \"lines-json\", \"kind\": \"js-lyrics\", \"name\": \"逐行歌词示例\", \"requires\": [\"javascript\"], \"suffixes\": [\"lines.lyrics.json\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "local-karaoke",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/local-karaoke/0.6.0/d0067bb9831f9e857814c34e6bce749b3b0dc66ee72927c94994727808261d17.sbp",
+      "sha256": "d0067bb9831f9e857814c34e6bce749b3b0dc66ee72927c94994727808261d17",
+      "manifest": "{\"api\": 1, \"description\": \"把同名 .karaoke.lrc 文件交给已启用的本地歌词插件。\", \"files\": {}, \"id\": \"local-karaoke\", \"kind\": \"sidecar\", \"name\": \"自定义歌词后缀\", \"requires\": [\"lyrics\"], \"suffixes\": [\"karaoke.lrc\"], \"version\": \"0.6.0\"}"
+    },
+    {
+      "id": "lrclib",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.1.1",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/lrclib/1.1.1/9e43ff695a15533111221d879507a14b4b15bc9fce041b53720d90f8965d520c.sbp",
+      "sha256": "9e43ff695a15533111221d879507a14b4b15bc9fce041b53720d90f8965d520c",
+      "manifest": "{\"api\": 1, \"description\": \"授权后仅为当前播放或打开的歌曲匹配缺失的同步歌词。仅向 lrclib.net 查询曲名和歌手，在本地核对时长与专辑。需要 JavaScript 引擎和单独联网授权。\", \"domains\": [\"lrclib.net\"], \"files\": {\"main.js\": \"d588225d6af21b3fefd3c4f311737b7e259e07f622e0f315c99d98d439b29593\"}, \"id\": \"lrclib\", \"kind\": \"js-provider\", \"name\": \"LRCLIB 同步歌词\", \"requires\": [\"javascript\"], \"version\": \"1.1.1\"}"
+    },
+    {
+      "id": "lyrics",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.1",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/lyrics/0.6.1/a0865d1cfda70ca25138613d9c681a0062f21affbf58e6774376f56dfb5f1d92.sbp",
+      "sha256": "a0865d1cfda70ca25138613d9c681a0062f21affbf58e6774376f56dfb5f1d92",
+      "manifest": "{\"api\":1,\"description\":\"自动匹配 LRC、YRC、TTML、内嵌歌词与 MP3 多语言同步歌词。支持指定歌词目录。\",\"files\":{\"worker\":\"48f18a70395ae84fc7b4e87a36495e930cc631758913cdea2d02e583761a1c26\"},\"id\":\"lyrics\",\"kind\":\"lyrics\",\"name\":\"本地歌词\",\"platforms\":[\"linux-x86_64\"],\"priority\":10,\"suffixes\":[\"ttml\",\"yrc\",\"lrc\"],\"version\":\"0.6.1\"}"
+    },
+    {
+      "id": "ncm",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/ncm/0.6.0/22557a3802c7a169afab32a8e7859f7479cfeb0cbb4bbaa493e2e5452fe033b8.sbp",
+      "sha256": "22557a3802c7a169afab32a8e7859f7479cfeb0cbb4bbaa493e2e5452fe033b8",
+      "manifest": "{\"api\":1,\"description\":\"在独立进程读取本地 NCM 的曲目信息、封面与音频。\",\"extensions\":[\"ncm\"],\"files\":{\"worker\":\"4a1401b53671feee7ecfb5a34b1dda170a7f1d0aa9826618441078a89cd9fc8e\"},\"id\":\"ncm\",\"kind\":\"decoder\",\"name\":\"NCM 音频\",\"platforms\":[\"linux-x86_64\"],\"priority\":40,\"probe_batch\":true,\"skip_with_marker\":{\"cloudmusic.exe\":\"resource\"},\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "track-inspector",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/track-inspector/1.0.0/3f1d867d28c3a67eb6399fa062f9d1abbd3ee3b96be1c613cbc4a1fdbe131734.sbp",
+      "sha256": "3f1d867d28c3a67eb6399fa062f9d1abbd3ee3b96be1c613cbc4a1fdbe131734",
+      "manifest": "{\"api\": 1, \"description\": \"为侧栏、歌曲菜单、播放页和设置添加入口。需 JavaScript 引擎，完全离线。\", \"files\": {\"main.js\": \"f6f9d237ffa4b615c642b59ea37d92443c0ae580ecd246b4deb458e947445aac\"}, \"hooks\": [\"app.ready\", \"track.changed\", \"queue.changed\", \"playback.play\", \"playback.pause\", \"lyrics.loaded\"], \"id\": \"track-inspector\", \"kind\": \"js-ui\", \"name\": \"曲目信息卡\", \"placements\": [{\"id\": \"now\", \"target\": \"sidebar\", \"title\": \"正在听\"}, {\"id\": \"metadata\", \"target\": \"track\", \"title\": \"曲目信息\"}, {\"id\": \"playback\", \"target\": \"player\", \"title\": \"播放详情\"}, {\"id\": \"library\", \"target\": \"settings\", \"title\": \"资料库概览\"}], \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "translation",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/translation/0.6.0/e864478250aa355a22841fe9a6d96dfab0b7df334b8347b07d3256feb98e9fbe.sbp",
+      "sha256": "e864478250aa355a22841fe9a6d96dfab0b7df334b8347b07d3256feb98e9fbe",
+      "manifest": "{\"api\":1,\"description\":\"按时间匹配本地译文和来源中的双语行。支持 .t.lrc 等译文文件。\",\"files\":{\"worker\":\"1d4cdba8e1eea75bce2bf7c05adcf87126dd7f100d190f8250abf3df76fe4f2f\"},\"id\":\"translation\",\"kind\":\"translation\",\"name\":\"双语译文\",\"platforms\":[\"linux-x86_64\"],\"requires\":[\"lyrics\"],\"suffixes\":[\"t.lrc\",\"trans.lrc\",\"translated.lrc\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "cloudmusic",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 2,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/cloudmusic/0.6.0/10a904dbd402b05271398e6d96ef4f9861b08c53ad0ca67204d15ada9e03352e.sbp",
+      "sha256": "10a904dbd402b05271398e6d96ef4f9861b08c53ad0ca67204d15ada9e03352e",
+      "manifest": "{\"api\":1,\"description\":\"读取本地导出的网易云歌词 JSON，优先取逐字时间。译文由对齐插件处理。\",\"files\":{\"worker\":\"cd129ac206dcc08501ebda91d743070850418718ea362cb3abaf756d9e941209\"},\"id\":\"cloudmusic\",\"kind\":\"lyrics\",\"name\":\"网易云歌词导入\",\"platforms\":[\"macos-aarch64\"],\"priority\":5,\"suffixes\":[\"netease.json\",\"cloudmusic.json\",\"ncm.json\",\"yrc.json\",\"json\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "converter",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 2,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/converter/0.6.0/130f41c5c7fd3a2366421bc396aaefec0a47803de1b25fe880d4ba2c31733c73.sbp",
+      "sha256": "130f41c5c7fd3a2366421bc396aaefec0a47803de1b25fe880d4ba2c31733c73",
+      "manifest": "{\"api\":1,\"description\":\"播放时转换为音频流，保留原文件。需要系统安装 FFmpeg 和 ffprobe。\",\"extensions\":[\"opus\",\"wma\",\"ape\",\"wv\",\"tta\",\"mpc\",\"ac3\",\"dts\",\"dsf\",\"dff\",\"webm\",\"mka\",\"amr\",\"aac\",\"ogg\",\"oga\",\"flac\",\"mp3\",\"mp2\",\"m4a\",\"wav\",\"wavpack\",\"alac\",\"aif\",\"aiff\",\"caf\",\"mp4\",\"tak\",\"m4b\"],\"fallback\":true,\"files\":{\"worker\":\"49ec1afb5825dfca54e19e13999c6892d86001bdf2f26695e0df9bff547ff88a\"},\"id\":\"converter\",\"kind\":\"decoder\",\"name\":\"FFmpeg 转码\",\"platforms\":[\"macos-aarch64\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "javascript",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 2,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/javascript/0.6.0/87b392d780bfeb279f9b639d56644a51115bb411a54913bcde2204251dc450c5.sbp",
+      "sha256": "87b392d780bfeb279f9b639d56644a51115bb411a54913bcde2204251dc450c5",
+      "manifest": "{\"api\":1,\"description\":\"运行独立安装的命令和歌词插件。默认离线，访问域名需逐项授权。\",\"files\":{\"worker\":\"e691b44275cf93e9e5306f6effb7dd98ee5e692c525b4c9e9187660cad00d197\"},\"id\":\"javascript\",\"kind\":\"javascript\",\"name\":\"JavaScript 引擎\",\"platforms\":[\"macos-aarch64\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "lyrics",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.1",
+      "revision": 2,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/lyrics/0.6.1/d93b70dee7a347154241c6d83909d600d4f9fac7e484a21baf2505e6853fecb1.sbp",
+      "sha256": "d93b70dee7a347154241c6d83909d600d4f9fac7e484a21baf2505e6853fecb1",
+      "manifest": "{\"api\":1,\"description\":\"自动匹配 LRC、YRC、TTML、内嵌歌词与 MP3 多语言同步歌词。支持指定歌词目录。\",\"files\":{\"worker\":\"a1c9600f358172fbe7bb2711c18aff6840dd8a64d66f63493ef62ab786a21c08\"},\"id\":\"lyrics\",\"kind\":\"lyrics\",\"name\":\"本地歌词\",\"platforms\":[\"macos-aarch64\"],\"priority\":10,\"suffixes\":[\"ttml\",\"yrc\",\"lrc\"],\"version\":\"0.6.1\"}"
+    },
+    {
+      "id": "ncm",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 2,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/ncm/0.6.0/2ae8536d9b4109512acb1eb070e3c4a30c680bbc515161760db0d5b395317b11.sbp",
+      "sha256": "2ae8536d9b4109512acb1eb070e3c4a30c680bbc515161760db0d5b395317b11",
+      "manifest": "{\"api\":1,\"description\":\"在独立进程读取本地 NCM 的曲目信息、封面与音频。\",\"extensions\":[\"ncm\"],\"files\":{\"worker\":\"157150cd6256c670aa720755a24b1654b47662487550af27e63aa66c6f41978a\"},\"id\":\"ncm\",\"kind\":\"decoder\",\"name\":\"NCM 音频\",\"platforms\":[\"macos-aarch64\"],\"priority\":40,\"probe_batch\":true,\"skip_with_marker\":{\"cloudmusic.exe\":\"resource\"},\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "translation",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 2,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/translation/0.6.0/788e1b9f929b8bc71d7ff7a30a1832073f72f74b0005a96d27f9fdd15476228c.sbp",
+      "sha256": "788e1b9f929b8bc71d7ff7a30a1832073f72f74b0005a96d27f9fdd15476228c",
+      "manifest": "{\"api\":1,\"description\":\"按时间匹配本地译文和来源中的双语行。支持 .t.lrc 等译文文件。\",\"files\":{\"worker\":\"1d245ac9631d26fc2a349569c8632c0f48b63f737c9ca9cf2d085e4c26309917\"},\"id\":\"translation\",\"kind\":\"translation\",\"name\":\"双语译文\",\"platforms\":[\"macos-aarch64\"],\"requires\":[\"lyrics\"],\"suffixes\":[\"t.lrc\",\"trans.lrc\",\"translated.lrc\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "cloudmusic",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 3,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/cloudmusic/0.6.0/553ddd386ee8080416d1325cebcbc3703fa409887fb5692a09d12117faef69c8.sbp",
+      "sha256": "553ddd386ee8080416d1325cebcbc3703fa409887fb5692a09d12117faef69c8",
+      "manifest": "{\"api\":1,\"description\":\"读取本地导出的网易云歌词 JSON，优先取逐字时间。译文由对齐插件处理。\",\"files\":{\"worker\":\"3cc18fed332fe0e47fef2ce52cdbe516ff4c8ad393083fb525db611891679377\"},\"id\":\"cloudmusic\",\"kind\":\"lyrics\",\"name\":\"网易云歌词导入\",\"platforms\":[\"macos-x86_64\"],\"priority\":5,\"suffixes\":[\"netease.json\",\"cloudmusic.json\",\"ncm.json\",\"yrc.json\",\"json\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "converter",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 3,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/converter/0.6.0/c3952b46088a6af626a3409feee8b292802e32e7f282fccbb81f5c192569f6e9.sbp",
+      "sha256": "c3952b46088a6af626a3409feee8b292802e32e7f282fccbb81f5c192569f6e9",
+      "manifest": "{\"api\":1,\"description\":\"播放时转换为音频流，保留原文件。需要系统安装 FFmpeg 和 ffprobe。\",\"extensions\":[\"opus\",\"wma\",\"ape\",\"wv\",\"tta\",\"mpc\",\"ac3\",\"dts\",\"dsf\",\"dff\",\"webm\",\"mka\",\"amr\",\"aac\",\"ogg\",\"oga\",\"flac\",\"mp3\",\"mp2\",\"m4a\",\"wav\",\"wavpack\",\"alac\",\"aif\",\"aiff\",\"caf\",\"mp4\",\"tak\",\"m4b\"],\"fallback\":true,\"files\":{\"worker\":\"22bf94cdcdb8eb2a6694b76094a475dfe553114d791842408e6d38f95367a051\"},\"id\":\"converter\",\"kind\":\"decoder\",\"name\":\"FFmpeg 转码\",\"platforms\":[\"macos-x86_64\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "javascript",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 3,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/javascript/0.6.0/bedfd6d258133d058158c6967a002bbe2c30172e1265d278a28b08b42a04745a.sbp",
+      "sha256": "bedfd6d258133d058158c6967a002bbe2c30172e1265d278a28b08b42a04745a",
+      "manifest": "{\"api\":1,\"description\":\"运行独立安装的命令和歌词插件。默认离线，访问域名需逐项授权。\",\"files\":{\"worker\":\"90691f71830786da7e6ab53f1a232cd5128c401dfb7a85de085cb46e92d7e3a7\"},\"id\":\"javascript\",\"kind\":\"javascript\",\"name\":\"JavaScript 引擎\",\"platforms\":[\"macos-x86_64\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "lyrics",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.1",
+      "revision": 3,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/lyrics/0.6.1/54c60203ea32e1f282d086d511590e3c86d5a940d9bde869985f4983aa67a423.sbp",
+      "sha256": "54c60203ea32e1f282d086d511590e3c86d5a940d9bde869985f4983aa67a423",
+      "manifest": "{\"api\":1,\"description\":\"自动匹配 LRC、YRC、TTML、内嵌歌词与 MP3 多语言同步歌词。支持指定歌词目录。\",\"files\":{\"worker\":\"0bfc9b6f5205d3dee5199070f7cc3b119f18ce3c504cc7b6ef226e8c53388332\"},\"id\":\"lyrics\",\"kind\":\"lyrics\",\"name\":\"本地歌词\",\"platforms\":[\"macos-x86_64\"],\"priority\":10,\"suffixes\":[\"ttml\",\"yrc\",\"lrc\"],\"version\":\"0.6.1\"}"
+    },
+    {
+      "id": "ncm",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 3,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/ncm/0.6.0/9453f085c490ceb6c80f66c6ca6111b3b2d3c753d6d625e44a893267f721c78d.sbp",
+      "sha256": "9453f085c490ceb6c80f66c6ca6111b3b2d3c753d6d625e44a893267f721c78d",
+      "manifest": "{\"api\":1,\"description\":\"在独立进程读取本地 NCM 的曲目信息、封面与音频。\",\"extensions\":[\"ncm\"],\"files\":{\"worker\":\"21d72c27d5a32a9dc4fce453f71fce3c6420a529fcc53cb4de69a3edcd3ba122\"},\"id\":\"ncm\",\"kind\":\"decoder\",\"name\":\"NCM 音频\",\"platforms\":[\"macos-x86_64\"],\"priority\":40,\"probe_batch\":true,\"skip_with_marker\":{\"cloudmusic.exe\":\"resource\"},\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "translation",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 3,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/translation/0.6.0/4f4992111bbffb9ff1d0563599a186fc53d7a36ff07818130009e287fc6c6000.sbp",
+      "sha256": "4f4992111bbffb9ff1d0563599a186fc53d7a36ff07818130009e287fc6c6000",
+      "manifest": "{\"api\":1,\"description\":\"按时间匹配本地译文和来源中的双语行。支持 .t.lrc 等译文文件。\",\"files\":{\"worker\":\"e0a6cdfeadb1ac872ad8d7a239e5a39efff4ec8492f6d6ec8496c5654290f681\"},\"id\":\"translation\",\"kind\":\"translation\",\"name\":\"双语译文\",\"platforms\":[\"macos-x86_64\"],\"requires\":[\"lyrics\"],\"suffixes\":[\"t.lrc\",\"trans.lrc\",\"translated.lrc\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "cloudmusic",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 4,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/cloudmusic/0.6.0/5ffcfd3d5273546a75ea57c963289de2cac250d03ab5653a755d09bada2052e3.sbp",
+      "sha256": "5ffcfd3d5273546a75ea57c963289de2cac250d03ab5653a755d09bada2052e3",
+      "manifest": "{\"api\":1,\"description\":\"读取本地导出的网易云歌词 JSON，优先取逐字时间。译文由对齐插件处理。\",\"files\":{\"worker.exe\":\"c2833a6006ac609b419d346d312e64b02c8f1054670147f53c4f449d8cecc2d8\"},\"id\":\"cloudmusic\",\"kind\":\"lyrics\",\"name\":\"网易云歌词导入\",\"platforms\":[\"windows-x86_64\"],\"priority\":5,\"suffixes\":[\"netease.json\",\"cloudmusic.json\",\"ncm.json\",\"yrc.json\",\"json\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "converter",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 4,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/converter/0.6.0/a8292b3089d279d501b40079443effceaee7eeac67b2f2dbcbdde6d0203d21de.sbp",
+      "sha256": "a8292b3089d279d501b40079443effceaee7eeac67b2f2dbcbdde6d0203d21de",
+      "manifest": "{\"api\":1,\"description\":\"播放时转换为音频流，保留原文件。需要系统安装 FFmpeg 和 ffprobe。\",\"extensions\":[\"opus\",\"wma\",\"ape\",\"wv\",\"tta\",\"mpc\",\"ac3\",\"dts\",\"dsf\",\"dff\",\"webm\",\"mka\",\"amr\",\"aac\",\"ogg\",\"oga\",\"flac\",\"mp3\",\"mp2\",\"m4a\",\"wav\",\"wavpack\",\"alac\",\"aif\",\"aiff\",\"caf\",\"mp4\",\"tak\",\"m4b\"],\"fallback\":true,\"files\":{\"worker.exe\":\"bc5583460f0a459188110c4c43c027d17b40a398656ab2f76a9fd51a4891e84d\"},\"id\":\"converter\",\"kind\":\"decoder\",\"name\":\"FFmpeg 转码\",\"platforms\":[\"windows-x86_64\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "effects",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/effects/0.6.0/6463413acb711ddff2c7f42419c7d20e1d8db007a3a7c18c6b0dab881ac65aa6.sbp",
+      "sha256": "6463413acb711ddff2c7f42419c7d20e1d8db007a3a7c18c6b0dab881ac65aa6",
+      "manifest": "{\"api\":1,\"description\":\"Windows x64 隔离宿主，从数据目录的 effects 文件夹读取立体声效果器。\",\"files\":{\"side-b-fx.exe\":\"e713856adf78497b91683a63c9cdf6d1196dfa334e56860d97d0aefd7bc4b96c\",\"worker.exe\":\"c5c21e2200f417b046f332df200a3c54fe45984ba02c1699a0872516425d0ae4\"},\"id\":\"effects\",\"kind\":\"effects\",\"name\":\"VST3 效果器\",\"platforms\":[\"windows-x86_64\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "find-artist",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 2,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/find-artist/1.0.0/536c25e0e6cf3da0a79003228602462579126887daeb3d2129e35a60b7006eba.sbp",
+      "sha256": "536c25e0e6cf3da0a79003228602462579126887daeb3d2129e35a60b7006eba",
+      "manifest": "{\"api\": 1, \"description\": \"在设置的脚本页手动运行，列出曲库中相同艺人的歌曲。\", \"files\": {\"main.js\": \"a586debee98bc254eb8b3e9e6431576644b6b7f99d054712727cc678e47584da\"}, \"id\": \"find-artist\", \"kind\": \"js-command\", \"name\": \"查找同一艺人\", \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "javascript",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 4,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/javascript/0.6.0/92230a723782575abd1201c34dc80f55754680c1efceef70a0d8d50e3a0e5ab6.sbp",
+      "sha256": "92230a723782575abd1201c34dc80f55754680c1efceef70a0d8d50e3a0e5ab6",
+      "manifest": "{\"api\":1,\"description\":\"运行独立安装的命令和歌词插件。默认离线，访问域名需逐项授权。\",\"files\":{\"worker.exe\":\"1f229e3c1ec6565cca4c0fdc6e2f543199fb38d9dd0563926fffdb5bb0461087\"},\"id\":\"javascript\",\"kind\":\"javascript\",\"name\":\"JavaScript 引擎\",\"platforms\":[\"windows-x86_64\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "lines-json",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 2,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/lines-json/1.0.0/6c149df9884fc19d97a52bee9cc12e9a37a25bc7068d44ff2b1db3b5c24031b2.sbp",
+      "sha256": "6c149df9884fc19d97a52bee9cc12e9a37a25bc7068d44ff2b1db3b5c24031b2",
+      "manifest": "{\"api\": 1, \"description\": \"读取同名 .lines.lyrics.json 文件中的时间、歌词与译文。\", \"files\": {\"main.js\": \"21904343544e50476ebb399ccc8cb58b35309dd43e705a64cd8ba03cb66aea7f\"}, \"id\": \"lines-json\", \"kind\": \"js-lyrics\", \"name\": \"逐行歌词示例\", \"requires\": [\"javascript\"], \"suffixes\": [\"lines.lyrics.json\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "lrclib",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.1.1",
+      "revision": 2,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/lrclib/1.1.1/617718595acff0d2805e3d6930bf6c5b5ebd85ec783486384452cdea0a6dc29c.sbp",
+      "sha256": "617718595acff0d2805e3d6930bf6c5b5ebd85ec783486384452cdea0a6dc29c",
+      "manifest": "{\"api\": 1, \"description\": \"授权后仅为当前播放或打开的歌曲匹配缺失的同步歌词。仅向 lrclib.net 查询曲名和歌手，在本地核对时长与专辑。需要 JavaScript 引擎和单独联网授权。\", \"domains\": [\"lrclib.net\"], \"files\": {\"main.js\": \"ae9cc86f160af9d7159b451ad0040b401262a4f93974512ed1aef3f12f5682fb\"}, \"id\": \"lrclib\", \"kind\": \"js-provider\", \"name\": \"LRCLIB 同步歌词\", \"requires\": [\"javascript\"], \"version\": \"1.1.1\"}"
+    },
+    {
+      "id": "lyrics",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.1",
+      "revision": 4,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/lyrics/0.6.1/472933b162014c724b4a3935a6278f0f3b2e315f07f9c7714616a5b2ae43cd28.sbp",
+      "sha256": "472933b162014c724b4a3935a6278f0f3b2e315f07f9c7714616a5b2ae43cd28",
+      "manifest": "{\"api\":1,\"description\":\"自动匹配 LRC、YRC、TTML、内嵌歌词与 MP3 多语言同步歌词。支持指定歌词目录。\",\"files\":{\"worker.exe\":\"95113fc5b4274a2a0579589c4232c068c9cdc748f42f0593a3e520e8e5bdf9d6\"},\"id\":\"lyrics\",\"kind\":\"lyrics\",\"name\":\"本地歌词\",\"platforms\":[\"windows-x86_64\"],\"priority\":10,\"suffixes\":[\"ttml\",\"yrc\",\"lrc\"],\"version\":\"0.6.1\"}"
+    },
+    {
+      "id": "ncm",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 4,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/ncm/0.6.0/13e5b93196e2e5fcfc85319d26869ce5ac1a66482d0f1d2fbc5012ee6f5efd81.sbp",
+      "sha256": "13e5b93196e2e5fcfc85319d26869ce5ac1a66482d0f1d2fbc5012ee6f5efd81",
+      "manifest": "{\"api\":1,\"description\":\"在独立进程读取本地 NCM 的曲目信息、封面与音频。\",\"extensions\":[\"ncm\"],\"files\":{\"worker.exe\":\"93bfe1c9bc1d55531c1d0623ed80edb4ed99d56c2618329e1724644b7cb7cecf\"},\"id\":\"ncm\",\"kind\":\"decoder\",\"name\":\"NCM 音频\",\"platforms\":[\"windows-x86_64\"],\"priority\":40,\"probe_batch\":true,\"skip_with_marker\":{\"cloudmusic.exe\":\"resource\"},\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "track-inspector",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 2,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/track-inspector/1.0.0/36851c254bce6bffb1ff9fba2cf8d1c54e78b6e00d96259b030e26dff9fc7d0c.sbp",
+      "sha256": "36851c254bce6bffb1ff9fba2cf8d1c54e78b6e00d96259b030e26dff9fc7d0c",
+      "manifest": "{\"api\": 1, \"description\": \"为侧栏、歌曲菜单、播放页和设置添加入口。需 JavaScript 引擎，完全离线。\", \"files\": {\"main.js\": \"b5a681428d2916eb339a7a654aa72336a3e487f4cca4af150e531d89b68fa122\"}, \"hooks\": [\"app.ready\", \"track.changed\", \"queue.changed\", \"playback.play\", \"playback.pause\", \"lyrics.loaded\"], \"id\": \"track-inspector\", \"kind\": \"js-ui\", \"name\": \"曲目信息卡\", \"placements\": [{\"id\": \"now\", \"target\": \"sidebar\", \"title\": \"正在听\"}, {\"id\": \"metadata\", \"target\": \"track\", \"title\": \"曲目信息\"}, {\"id\": \"playback\", \"target\": \"player\", \"title\": \"播放详情\"}, {\"id\": \"library\", \"target\": \"settings\", \"title\": \"资料库概览\"}], \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "translation",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 4,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/translation/0.6.0/ccbcc9fbafb6fe4f2cb0f1610463b588afa6cb7c5899ecba2de018fa9975dd57.sbp",
+      "sha256": "ccbcc9fbafb6fe4f2cb0f1610463b588afa6cb7c5899ecba2de018fa9975dd57",
+      "manifest": "{\"api\":1,\"description\":\"按时间匹配本地译文和来源中的双语行。支持 .t.lrc 等译文文件。\",\"files\":{\"worker.exe\":\"1c9e2a885b1f29df207570973ee714e0dbc2caecb4c897c3e2662e966102660d\"},\"id\":\"translation\",\"kind\":\"translation\",\"name\":\"双语译文\",\"platforms\":[\"windows-x86_64\"],\"requires\":[\"lyrics\"],\"suffixes\":[\"t.lrc\",\"trans.lrc\",\"translated.lrc\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "cloudmusic",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 5,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/cloudmusic/0.6.0/72f30a433cd8e41429bb304522fedfe8704cba67d741867f93339997f627c76c.sbp",
+      "sha256": "72f30a433cd8e41429bb304522fedfe8704cba67d741867f93339997f627c76c",
+      "manifest": "{\"api\":1,\"description\":\"读取本地导出的网易云歌词 JSON，优先取逐字时间。译文由对齐插件处理。\",\"files\":{\"worker.exe\":\"60471d922cfe165270fba24c0f6ad2802422a73c6f994ec1f5e424eab414de76\"},\"id\":\"cloudmusic\",\"kind\":\"lyrics\",\"name\":\"网易云歌词导入\",\"platforms\":[\"windows-x86_64\"],\"priority\":5,\"suffixes\":[\"netease.json\",\"cloudmusic.json\",\"ncm.json\",\"yrc.json\",\"json\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "converter",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 5,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/converter/0.6.0/e40c2dba81248a7aebda18357c52e75c72092ecfb9761bcdd44161f43550621a.sbp",
+      "sha256": "e40c2dba81248a7aebda18357c52e75c72092ecfb9761bcdd44161f43550621a",
+      "manifest": "{\"api\":1,\"description\":\"播放时转换为音频流，保留原文件。需要系统安装 FFmpeg 和 ffprobe。\",\"extensions\":[\"opus\",\"wma\",\"ape\",\"wv\",\"tta\",\"mpc\",\"ac3\",\"dts\",\"dsf\",\"dff\",\"webm\",\"mka\",\"amr\",\"aac\",\"ogg\",\"oga\",\"flac\",\"mp3\",\"mp2\",\"m4a\",\"wav\",\"wavpack\",\"alac\",\"aif\",\"aiff\",\"caf\",\"mp4\",\"tak\",\"m4b\"],\"fallback\":true,\"files\":{\"worker.exe\":\"8c43f0ea34c43d0f5f55bad047d6d4f80e23c810b71ffe88192667c4360e686b\"},\"id\":\"converter\",\"kind\":\"decoder\",\"name\":\"FFmpeg 转码\",\"platforms\":[\"windows-x86_64\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "effects",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 2,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/effects/0.6.0/b5d5b92b01f9134fe2107c31e354370f1d1ea9b959727349f7d57f876d539877.sbp",
+      "sha256": "b5d5b92b01f9134fe2107c31e354370f1d1ea9b959727349f7d57f876d539877",
+      "manifest": "{\"api\":1,\"description\":\"Windows x64 隔离宿主，从数据目录的 effects 文件夹读取立体声效果器。\",\"files\":{\"side-b-fx.exe\":\"38921a416da07d142550a93bd56a32185fa6246dc0a896563365e812c1d72809\",\"worker.exe\":\"b624c89d83a112e91ecb4a165539068dda651363876ae52d23b6bd2fc562faa1\"},\"id\":\"effects\",\"kind\":\"effects\",\"name\":\"VST3 效果器\",\"platforms\":[\"windows-x86_64\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "javascript",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 5,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/javascript/0.6.0/cc4271df5581d920e122b811e95f990ce2ffe4c436e75b44fa62f755d33cf323.sbp",
+      "sha256": "cc4271df5581d920e122b811e95f990ce2ffe4c436e75b44fa62f755d33cf323",
+      "manifest": "{\"api\":1,\"description\":\"运行独立安装的命令和歌词插件。默认离线，访问域名需逐项授权。\",\"files\":{\"worker.exe\":\"2ac7791a5b55fdd4fbba745eceaef4361274f0b94b78fdf42ff584980872670c\"},\"id\":\"javascript\",\"kind\":\"javascript\",\"name\":\"JavaScript 引擎\",\"platforms\":[\"windows-x86_64\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "lrclib",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.1.1",
+      "revision": 3,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/lrclib/1.1.1/22c8d752d7c6f416c2bc20695e37f26a567a7cff16e9d274bebea5651b347f3a.sbp",
+      "sha256": "22c8d752d7c6f416c2bc20695e37f26a567a7cff16e9d274bebea5651b347f3a",
+      "manifest": "{\"api\": 1, \"description\": \"授权后仅为当前播放或打开的歌曲匹配缺失的同步歌词。仅向 lrclib.net 查询曲名和歌手，在本地核对时长与专辑。需要 JavaScript 引擎和单独联网授权。\", \"domains\": [\"lrclib.net\"], \"files\": {\"main.js\": \"6e397aa2c147e89636b9ca70ab08039530daf32346a8c91238ff200d583aabac\"}, \"id\": \"lrclib\", \"kind\": \"js-provider\", \"name\": \"LRCLIB 同步歌词\", \"requires\": [\"javascript\"], \"version\": \"1.1.1\"}"
+    },
+    {
+      "id": "lyrics",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.1",
+      "revision": 5,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/lyrics/0.6.1/64108466fd8d5c1a2bcdbf2ba849930fbd464a3fa2838fbd237562659d44f5a1.sbp",
+      "sha256": "64108466fd8d5c1a2bcdbf2ba849930fbd464a3fa2838fbd237562659d44f5a1",
+      "manifest": "{\"api\":1,\"description\":\"自动匹配 LRC、YRC、TTML、内嵌歌词与 MP3 多语言同步歌词。支持指定歌词目录。\",\"files\":{\"worker.exe\":\"60cc811b93f5c78647eedaff80d726e711b50779dfc0926875523b120c7e227d\"},\"id\":\"lyrics\",\"kind\":\"lyrics\",\"name\":\"本地歌词\",\"platforms\":[\"windows-x86_64\"],\"priority\":10,\"suffixes\":[\"ttml\",\"yrc\",\"lrc\"],\"version\":\"0.6.1\"}"
+    },
+    {
+      "id": "ncm",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 5,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/ncm/0.6.0/e61d3e336b50bf0ba52c339f651ca070685183e9af30f048d64bfe14ae34ff48.sbp",
+      "sha256": "e61d3e336b50bf0ba52c339f651ca070685183e9af30f048d64bfe14ae34ff48",
+      "manifest": "{\"api\":1,\"description\":\"在独立进程读取本地 NCM 的曲目信息、封面与音频。\",\"extensions\":[\"ncm\"],\"files\":{\"worker.exe\":\"ffff2265445966d7226fb552169123ef4f879f8afa42187b0f43dca02ee82bb1\"},\"id\":\"ncm\",\"kind\":\"decoder\",\"name\":\"NCM 音频\",\"platforms\":[\"windows-x86_64\"],\"priority\":40,\"probe_batch\":true,\"skip_with_marker\":{\"cloudmusic.exe\":\"resource\"},\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "translation",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "0.6.0",
+      "revision": 5,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/translation/0.6.0/74c632314f5b0d719a7262bf6d1452613de4581e3ad4105a60cf71ce661d3956.sbp",
+      "sha256": "74c632314f5b0d719a7262bf6d1452613de4581e3ad4105a60cf71ce661d3956",
+      "manifest": "{\"api\":1,\"description\":\"按时间匹配本地译文和来源中的双语行。支持 .t.lrc 等译文文件。\",\"files\":{\"worker.exe\":\"9c20ddd969c3ddafa7b2178d54c1fc83550459e2d139988da79428add69567ee\"},\"id\":\"translation\",\"kind\":\"translation\",\"name\":\"双语译文\",\"platforms\":[\"windows-x86_64\"],\"requires\":[\"lyrics\"],\"suffixes\":[\"t.lrc\",\"trans.lrc\",\"translated.lrc\"],\"version\":\"0.6.0\"}"
+    },
+    {
+      "id": "iris",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/iris/1.0.0/afabb8a261efe7e322f322733851d58f4f5926d5748026813c5d543396e1976b.sbp",
+      "sha256": "afabb8a261efe7e322f322733851d58f4f5926d5748026813c5d543396e1976b",
+      "manifest": "{\"api\": 1, \"appearance\": {\"accent\": 6571212, \"canvas\": 16645119, \"heading\": \"今日精选\", \"radius\": 25, \"sidebar\": 15789306, \"sidebar_width\": 230, \"tile_width\": 208}, \"description\": \"淡紫色侧栏与主页快捷面板。仅打开面板时运行脚本。\", \"files\": {\"main.js\": \"6d1908ddf06065fcf34f54d3c6163c477114eca5435c9159db8455259f13e9d3\"}, \"id\": \"iris\", \"kind\": \"js-ui\", \"name\": \"鸢尾 · 听歌面板\", \"placements\": [{\"id\": \"desk\", \"target\": \"home\", \"title\": \"听歌面板\"}, {\"id\": \"card\", \"target\": \"sidebar\", \"title\": \"听歌面板\"}], \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "iris",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.1.0",
+      "revision": 1,
+      "commit": "e55b463def453ec4b1c05742618b179be3adb5ef",
+      "path": "plugins/iris/1.1.0/ddd3519c2e9b73c45826cf6bfa294454c261a08faba598b85d466d1f5c40cb8e.sbp",
+      "sha256": "ddd3519c2e9b73c45826cf6bfa294454c261a08faba598b85d466d1f5c40cb8e",
+      "manifest": "{\"api\": 1, \"appearance\": {\"accent\": 6571212, \"canvas\": 16645119, \"heading\": \"今日精选\", \"radius\": 25, \"sidebar\": 15789306, \"sidebar_width\": 230, \"tile_width\": 208}, \"description\": \"淡紫色侧栏与主页快捷面板。仅打开面板时运行脚本。\", \"files\": {\"main.js\": \"9e9c4e84479b870d892ee06b5aee581072321ee72b42f7ec3e2f7811209b3925\"}, \"id\": \"iris\", \"kind\": \"js-ui\", \"name\": \"鸢尾 · 听歌面板\", \"placements\": [{\"id\": \"desk\", \"target\": \"home\", \"title\": \"听歌面板\"}, {\"id\": \"card\", \"target\": \"sidebar\", \"title\": \"听歌面板\"}], \"requires\": [\"javascript\"], \"version\": \"1.1.0\"}"
+    }
+  ]
+}

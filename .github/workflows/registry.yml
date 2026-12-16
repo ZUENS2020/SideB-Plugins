@@ -1,0 +1,26 @@
+name: Registry
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Validate immutable entries and new downloads
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git show "$BASE:index.json" > "$RUNNER_TEMP/base.json"
+          git show "$BASE:catalog.py" > verify_base.py
+          python -I verify_base.py --base "$RUNNER_TEMP/base.json" --verify
+      - name: Audit all package checksums
+        if: github.event_name != 'pull_request'
+        run: python -I catalog.py --verify
+      - name: Keep packages in author repositories
+        run: |
+          if git ls-files | grep -Ei '\.(sbp|exe|dll|zip)$'; then exit 1; fi
