@@ -2,7 +2,7 @@
 
 [播放器](https://github.com/ZUENS2020/SideBStudio) · [官方插件](https://github.com/ZUENS2020/SideB-Official-Plugins) · [基础合集](https://github.com/ZUENS2020/SideB-Essentials) · [索引](index.json)
 
-插件作者维护自己的公开 GitHub 仓库。在 Side B 打开「设置 → 插件 → 插件市场」时，播放器读取这份索引。点击安装后才从作者的指定提交下载一个 .sbp，检查 SHA-256、清单、平台与本地原生信任记录。安装不授予网络访问权限。
+插件作者维护自己的公开 GitHub 仓库。在 Side B 打开「设置 → 插件 → 插件市场」时，播放器读取这份索引。点击安装后才从作者的指定提交下载一个 .sbp，检查 SHA-256、清单、平台与原生签名或旧版清单指纹。安装不授予网络访问权限。
 
 ## 提交插件
 
