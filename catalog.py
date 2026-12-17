@@ -52,22 +52,67 @@ def label(text, size):
             and all(ord(c) >= 32 and ord(c) != 127 for c in text), "text")
 
 
+KINDS = {
+    "decoder": {"extensions", "fallback", "probe_batch", "skip_with_marker"},
+    "lyrics": {"suffixes"},
+    "translation": {"suffixes"},
+    "effects": set(),
+    "javascript": set(),
+    "sidecar": {"suffixes"},
+    "js-command": {"domains"},
+    "js-lyrics": {"suffixes"},
+    "js-ui": {"placements", "hooks", "appearance"},
+    "js-provider": {"domains", "sources"},
+}
+TARGETS = set("home sidebar track player settings selection album playlist cache".split())
+EVENTS = set("app.ready library.changed track.changed playback.play playback.pause playback.seek queue.changed lyrics.loaded page.changed".split())
+
+
 def validate(m, packed=True):
-    require(m["api"] == 2 and m["kind"] in {"sidecar","js-command","js-lyrics","js-ui","js-provider","decoder","effects","lyrics","translation","javascript"}, "runtime")
+    kind = m["kind"]
+    require(m["api"] == 2 and kind in KINDS, "runtime")
     require(ID.fullmatch(m["id"]) and re.fullmatch(r"(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}", m["version"]), "id/version")
     label(m["name"], 128)
     label(m["description"], 768)
-    if m["kind"] != "js-provider":
-        require("sources" not in m, "sources")
-        return
-    fields = set("api id name version description kind requires domains sources".split())
+    allowed = set("api id name kind version description requires".split()) | KINDS[kind]
     if packed:
-        fields.add("files")
-        require(set(m["files"]) == {"main.js"} and re.fullmatch("[a-f0-9]{64}", m["files"]["main.js"]), "files")
-    require(set(m) == fields and m["requires"] == ["javascript"], "manifest")
-    domains = m["domains"]
-    hosts = distinct(domains, 8)
-    require(all(len(d) <= 253 and HOST.fullmatch(d) for d in hosts), "domain")
+        allowed.add("files")
+    if kind.startswith("js-"):
+        require(m.get("requires") == ["javascript"], "JavaScript engine")
+        if packed:
+            require(set(m["files"]) == {"main.js"} and re.fullmatch("[a-f0-9]{64}", m["files"]["main.js"]), "files")
+    elif kind == "sidecar":
+        require(not m.get("files"), "data-only association")
+    else:
+        allowed.update(("priority", "platforms", "source_commit", "signature"))
+    require(m.keys() <= allowed, "fields for " + kind)
+    if "requires" in m:
+        require(distinct(m["requires"], len(KINDS)) <= KINDS.keys(), "dependencies")
+    if "domains" in m:
+        hosts = distinct(m["domains"], 8)
+        require(all(len(d) <= 253 and HOST.fullmatch(d) for d in hosts), "domain")
+    if kind == "decoder" or "extensions" in m:
+        distinct(m["extensions"], 96)
+    if "suffixes" in m or kind in ("js-lyrics", "sidecar"):
+        distinct(m["suffixes"], 32)
+    for part in m.get("extensions", []) + m.get("suffixes", []):
+        require(re.fullmatch(r"[a-zA-Z0-9_+-][a-zA-Z0-9._+-]{0,39}", part) and ".." not in part and not part.endswith("."), "file type")
+        if kind == "js-lyrics":
+            require(part.endswith((".lyrics.json", ".lyrics.txt")), "script suffix")
+        if kind == "sidecar":
+            require(part.rsplit(".", 1)[-1] in {"lrc", "ttml", "txt", "yrc"}, "text suffix")
+    if kind == "js-ui":
+        entries = m["placements"]
+        require(isinstance(entries, list) and 1 <= len(entries) <= 8, "placements")
+        distinct([p["id"] for p in entries], 8)
+        for p in entries:
+            require(set(p) == {"target", "id", "title"} and p["target"] in TARGETS and ID.fullmatch(p["id"]), "placement")
+            label(p["title"], 32)
+        if m.get("hooks"):
+            require(distinct(m["hooks"], len(EVENTS)) <= EVENTS, "events")
+    if kind != "js-provider":
+        return
+    require("domains" in m, "provider domains")
     ids, used = set(), set()
     require(isinstance(m["sources"], list) and 1 <= len(m["sources"]) <= 8, "sources")
     for s in m["sources"]:
