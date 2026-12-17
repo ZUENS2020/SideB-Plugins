@@ -2,11 +2,11 @@
 
 [播放器](https://github.com/ZUENS2020/SideBStudio) · [官方插件](https://github.com/ZUENS2020/SideB-Official-Plugins) · [基础合集](https://github.com/ZUENS2020/SideB-Essentials) · [索引](index.json)
 
-插件作者维护自己的公开 GitHub 仓库。在 Side B 打开「设置 → 插件 → 插件市场」时，播放器读取这份索引。点击安装后才从作者的指定提交下载一个 .sbp，检查 SHA-256、清单、平台与原生签名或旧版清单指纹。安装不授予网络访问权限。
+插件作者维护自己的公开 GitHub 仓库。在 Side B 打开「设置 → 插件 → 插件市场」时，播放器读取这份索引。点击安装后才从作者的指定提交下载一个 .sbp，检查 SHA-256、清单、平台与API 2 原生包签名。安装不授予网络访问权限。
 
 ## 聚合歌词
 
-[聚合歌词](https://github.com/ZUENS2020/SideB-Official-Plugins#聚合歌词) 需要 JavaScript 引擎 1.0.0 或更新版本。请先更新引擎，安装插件后按需授权网易云音乐和 LRCLIB。
+[聚合歌词](https://github.com/ZUENS2020/SideB-Official-Plugins#聚合歌词) 需要 JavaScript 引擎 2.0.0 或更新版本。请先更新引擎，安装插件后按需授权网易云音乐和 LRCLIB。
 
 ## 提交插件
 
@@ -23,7 +23,7 @@ python catalog.py --verify
 
 每个 ID 绑定一个作者仓库。每个版本使用 X.Y.Z，revision 为同版本下递增的构建号，各平台独立添加。已收录记录保持不可变。客户端先检查兼容性，再按版本数字与构建号选择最新可用包。保留原始 manifest 字符串可核对原生清单指纹。仓库、提交号和路径共同锁定发行文件，摘要不能代替作者审核。
 
-索引不托管插件文件。兼容旧版的手动安装方式见[发行包](https://github.com/ZUENS2020/SideBStudio/releases)。历史 v1 目录可在 [迁移前快照](https://github.com/ZUENS2020/SideB-Plugins/tree/d3f600c495252c0106dd9fd40396276c63a601c5) 查看。
+索引不托管插件文件。仅接收 API 2 清单。用 `python official.py <发行提交> <源码提交>` 从已验签的官方发行目录生成独立候选索引。人工复核后再更新正式索引。
 
 ## 下架记录
 
