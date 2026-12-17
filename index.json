@@ -430,6 +430,26 @@
       "path": "releases/4c3539bc01be749edf716767d1b05da9ee510873/windows-x86_64/translation.sbp",
       "sha256": "5c7f981910ec37786c6013c621fe3042e08644ef957c7ed7d239a72ebf5dc297",
       "manifest": "{\"api\":1,\"description\":\"按时间匹配本地译文和来源中的双语行。支持 .t.lrc 等译文文件。\",\"files\":{\"worker.exe\":\"52f84080be335a79007c5f80a58e0cba16271783c125ec4c9e6e4cf70b42e08e\"},\"id\":\"translation\",\"kind\":\"translation\",\"name\":\"双语译文\",\"platforms\":[\"windows-x86_64\"],\"requires\":[\"lyrics\"],\"source_commit\":\"4c3539bc01be749edf716767d1b05da9ee510873\",\"suffixes\":[\"t.lrc\",\"trans.lrc\",\"translated.lrc\"],\"version\":\"0.6.0\",\"signature\":\"d35ee105d1071a06598d12c3d15a0533ba835876ad556fbaf40fb3f6edbe330ca8d9d3a31aacd1551aa6b1e597e356c1b11a04dacb60512341c4d73d3483610a\"}"
+    },
+    {
+      "id": "javascript",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 1,
+      "commit": "ff5ab1aae6305d397a6e89e287dd13269293ae39",
+      "path": "releases/d6f4f01457f75850465036926990dd3851e24a6f/windows-x86_64/javascript.sbp",
+      "sha256": "5e637e9e2aadd07f57f05706bede464127f80d55a1da72b9610d3a861b1a478a",
+      "manifest": "{\"api\":1,\"description\":\"运行独立安装的命令和歌词插件。默认离线，访问域名需逐项授权。\",\"files\":{\"worker.exe\":\"1ba18ece9f27873ec855994221c46220a6e0efe9d9fe278dd421f2ed14ad9939\"},\"id\":\"javascript\",\"kind\":\"javascript\",\"name\":\"JavaScript 引擎\",\"platforms\":[\"windows-x86_64\"],\"source_commit\":\"d6f4f01457f75850465036926990dd3851e24a6f\",\"version\":\"1.0.0\",\"signature\":\"93a89c8cee3701746fb84f6368231de5c08806535abc9449476919144e1476ce21aa78eabd40ada8f0318e1a7bcadfc13048c61de4894b8237644bca2f59ca0c\"}"
+    },
+    {
+      "id": "aggregate-lyrics",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 1,
+      "commit": "ff5ab1aae6305d397a6e89e287dd13269293ae39",
+      "path": "releases/d6f4f01457f75850465036926990dd3851e24a6f/portable/aggregate-lyrics.sbp",
+      "sha256": "4f2f738542fce61749d20637bfdac617dcdccc6fa6454e5f3f246e46044fa215",
+      "manifest": "{\"api\": 1, \"description\": \"需先更新 JavaScript 引擎至 1.0.0。按授权向网易云音乐查询曲名、歌手并按歌曲 ID 获取时间轴与可用译文，未命中时查询 LRCLIB。可只授权一个来源。\", \"domains\": [\"music.163.com\", \"lrclib.net\"], \"files\": {\"main.js\": \"d7326e028042a4dca407e685916e94a51a4f6a4bc4c14236e1a42a8da909493f\"}, \"id\": \"aggregate-lyrics\", \"kind\": \"js-provider\", \"name\": \"聚合歌词\", \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
     }
   ]
 }

@@ -4,6 +4,10 @@
 
 插件作者维护自己的公开 GitHub 仓库。在 Side B 打开「设置 → 插件 → 插件市场」时，播放器读取这份索引。点击安装后才从作者的指定提交下载一个 .sbp，检查 SHA-256、清单、平台与原生签名或旧版清单指纹。安装不授予网络访问权限。
 
+## 聚合歌词
+
+[聚合歌词](https://github.com/ZUENS2020/SideB-Official-Plugins#聚合歌词) 需要 JavaScript 引擎 1.0.0 或更新版本。请先更新引擎，安装插件后按需授权网易云音乐和 LRCLIB。
+
 ## 提交插件
 
 1. 在作者仓库中提交 .sbp。用 git rev-parse HEAD 取得已推送的完整 40 位小写提交号。包需由 Git 直接托管，不能是 LFS 指针、标签或浮动分支。
@@ -24,3 +28,7 @@ python catalog.py --verify
 ## 下架记录
 
 客户端只读取 index.json。已下架的 SDK 示例留在 retired.json 供历史版本核验，其 ID 保留，不参与市场搜索、安装和更新。测试夹具只在开发环境生成。
+
+## 许可
+
+本仓库的原创代码采用 [GNU AGPL v3.0 only](https://github.com/ZUENS2020/SideB-Plugins/blob/main/LICENSE)。第三方组件、素材及索引指向的外部项目保留各自许可。
