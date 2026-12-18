@@ -68,17 +68,53 @@ TARGETS = set("home sidebar track player settings selection album playlist cache
 EVENTS = set("app.ready library.changed track.changed playback.play playback.pause playback.seek queue.changed lyrics.loaded page.changed".split())
 
 
+RELEASE = re.compile(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}")
+
+
+def release(text):
+    return (isinstance(text, str) and len(text) <= 62 and RELEASE.fullmatch(text)
+            and all(int(x) < 2**64 for x in text.split(".")))
+
+
+def constraint(text):
+    require(isinstance(text, str) and 1 <= len(text.split(",")) <= 8, "version range")
+    for part in text.split(","):
+        match = re.fullmatch(r"(?:>=|<=|[<>=~^])? *([0-9.]+)", part.strip(" "))
+        require(match and release(match[1]), "version range")
+
+
+def requirements(m):
+    if "compatibility" in m:
+        c = m["compatibility"]
+        require(isinstance(c, dict) and set(c) == {"host"}, "compatibility")
+        constraint(c["host"])
+    if "requires" not in m:
+        return set()
+    items = m["requires"]
+    require(isinstance(items, list) and 0 < len(items) <= len(KINDS), "dependencies")
+    names = set()
+    for item in items:
+        if isinstance(item, dict):
+            require(set(item) == {"capability", "version"}, "dependency fields")
+            constraint(item["version"])
+            item = item["capability"]
+        require(isinstance(item, str) and item in KINDS and item not in names, "dependency")
+        names.add(item)
+    return names
+
+
 def validate(m, packed=True):
     kind = m["kind"]
     require(m["api"] == 2 and kind in KINDS, "runtime")
-    require(ID.fullmatch(m["id"]) and re.fullmatch(r"(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}", m["version"]), "id/version")
+    require(ID.fullmatch(m["id"]) and release(m["version"]) and len(m["version"]) <= 32, "id/version")
     label(m["name"], 128)
     label(m["description"], 768)
-    allowed = set("api id name kind version description requires".split()) | KINDS[kind]
+    dependencies = requirements(m)
+    allowed = set("api id name kind version description requires compatibility".split()) | KINDS[kind]
     if packed:
         allowed.add("files")
     if kind.startswith("js-"):
-        require(m.get("requires") == ["javascript"], "JavaScript engine")
+        require(dependencies == {"javascript"}, "JavaScript engine")
         if packed:
             require(set(m["files"]) == {"main.js"} and re.fullmatch("[a-f0-9]{64}", m["files"]["main.js"]), "files")
     elif kind == "sidecar":
@@ -86,8 +122,6 @@ def validate(m, packed=True):
     else:
         allowed.update(("priority", "platforms", "source_commit", "signature"))
     require(m.keys() <= allowed, "fields for " + kind)
-    if "requires" in m:
-        require(distinct(m["requires"], len(KINDS)) <= KINDS.keys(), "dependencies")
     if "domains" in m:
         hosts = distinct(m["domains"], 8)
         require(all(len(d) <= 253 and HOST.fullmatch(d) for d in hosts), "domain")
@@ -172,7 +206,7 @@ def check(items, previous=()):
         digests.add(i["sha256"])
         m = json.loads(i["manifest"])
         require((m["id"], m["version"]) == (key, i["version"]), "manifest mismatch")
-        require(len(i["version"]) <= 32 and re.fullmatch(r"(0|[1-9][0-9]{0,18})(\.(0|[1-9][0-9]{0,18})){2}", i["version"]), "expected X.Y.Z")
+        require(release(i["version"]) and len(i["version"]) <= 32, "expected X.Y.Z")
         pin = key, i["version"], i["revision"]
         require(type(i["revision"]) is int and 0 < i["revision"] < 2**32 and pin not in pins, "revision")
         pins[pin] = i

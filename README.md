@@ -8,6 +8,10 @@
 
 [聚合歌词](https://github.com/ZUENS2020/SideB-Official-Plugins#聚合歌词) 需要 JavaScript 引擎 2.0.0 或更新版本。请先更新引擎，安装插件后按需授权网易云音乐和 LRCLIB。
 
+## 版本兼容
+
+插件可以使用 `compatibility.host` 限制播放器版本，并在 `requires` 中为所需的能力指定版本范围。参见 [SDK 版本约束](https://github.com/ZUENS2020/SideB-SDK#版本约束)。索引保留每个历史构建的原始清单，旧客户端仍能选择可识别的版本。不能修改已发布的版本记录来追加要求。
+
 ## 提交插件
 
 1. 在作者仓库中提交 .sbp。用 git rev-parse HEAD 取得已推送的完整 40 位小写提交号。包需由 Git 直接托管，不能是 LFS 指针、标签或浮动分支。
