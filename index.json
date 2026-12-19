@@ -100,6 +100,26 @@
       "path": "releases/b9be745445f76f91e6c9b2f5cac05374a75d0752/portable/aggregate-lyrics.sbp",
       "sha256": "1355ca2bffdbd6f3c88825f6dbe5dbf5f9d5754c0164879ff32e0ae158784f55",
       "manifest": "{\"api\": 2, \"description\": \"按授权查询指定来源的时间轴和可用译文。\", \"domains\": [\"music.163.com\", \"lrclib.net\"], \"files\": {\"main.js\": \"0288490c4bb6897fbf79471d9e32f44b4ca242c50ae1798dee47b10ed6dca484\"}, \"id\": \"aggregate-lyrics\", \"kind\": \"js-provider\", \"name\": \"聚合歌词\", \"requires\": [\"javascript\"], \"sources\": [{\"capabilities\": [\"lyrics.fetch\", \"lyrics.refresh\"], \"domains\": [\"music.163.com\"], \"id\": \"netease\", \"name\": \"网易云音乐\", \"outputs\": [\"line\", \"word\", \"translation\"]}, {\"capabilities\": [\"lyrics.fetch\", \"lyrics.refresh\"], \"domains\": [\"lrclib.net\"], \"id\": \"lrclib\", \"name\": \"LRCLIB\", \"outputs\": [\"line\"]}], \"version\": \"2.0.2\"}"
+    },
+    {
+      "id": "favorites-first",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 1,
+      "commit": "17a9a6868cbc3e3f53baf73948f27be5cdf9d7f8",
+      "path": "plugins/favorites-first/1.0.0/favorites-first.sbp",
+      "sha256": "d8fac1d6c54e80075e87026f9e7b24d0bf9e5c16aeba1d3a77786078244762d5",
+      "manifest": "{\"api\": 2, \"appearance\": {\"navigation\": {\"items\": [{\"key\": \"home\"}, {\"key\": \"group\", \"title\": \"常用\"}, {\"icon\": \"heart\", \"key\": \"favorites\"}, {\"key\": \"history\"}, {\"key\": \"frequent\"}, {\"key\": \"group\", \"title\": \"资料库\"}, {\"key\": \"songs\"}, {\"key\": \"recent\"}, {\"key\": \"artists\"}, {\"key\": \"albums\"}, {\"key\": \"cache\"}], \"order\": [\"library\", \"lists\", \"online\", \"folders\", \"extensions\"]}}, \"compatibility\": {\"host\": \">=2.0.9\"}, \"description\": \"把收藏和播放列表放到侧栏前面，保留常用入口与音乐来源。停用后恢复原来的布局。\", \"files\": {\"main.js\": \"4da9657922822ea307d2487955c4ca2035982c852b10e128f0b853dc02b1b12d\"}, \"id\": \"favorites-first\", \"kind\": \"js-ui\", \"name\": \"收藏优先\", \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "folder-mount",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 1,
+      "commit": "17a9a6868cbc3e3f53baf73948f27be5cdf9d7f8",
+      "path": "plugins/folder-mount/1.0.0/folder-mount.sbp",
+      "sha256": "71404f5cef0bc857208ecf722b28101d3176755c77261d68d0ff983d49732b18",
+      "manifest": "{\"api\": 2, \"compatibility\": {\"host\": \">=2.0.9\"}, \"description\": \"浏览选定文件夹或系统已挂载的网络驱动器，按需播放，不导入本地曲库。\", \"files\": {\"main.js\": \"4da9657922822ea307d2487955c4ca2035982c852b10e128f0b853dc02b1b12d\"}, \"id\": \"folder-mount\", \"kind\": \"provider\", \"name\": \"只读目录\", \"provider\": {\"actions\": [], \"auth\": \"none\", \"protocol\": 1, \"vfs\": {\"backend\": \"directory\", \"roots\": [{\"icon\": \"folder\", \"key\": \"root\", \"title\": \"浏览文件\"}]}}, \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
     }
   ]
 }
