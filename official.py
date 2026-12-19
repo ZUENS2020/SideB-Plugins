@@ -19,17 +19,19 @@ def collect(commit, source, read):
     catalog.require(receipt["source"] == source, "wrong source")
     items = []
     packages = receipt["targets"][TARGET]
-    catalog.require(set(packages) == {
+    expected = {
         "lyrics", "translation", "javascript", "effects", "converter", "ncm",
         "cloudmusic", "lrclib", "aggregate-lyrics",
-    }, "unexpected official release")
+    }
+    mounts = {"folder-mount", "favorites-first"}
+    catalog.require(set(packages) in (expected, expected | mounts), "unexpected official release")
     for key, pin in sorted(packages.items()):
         path = prefix + pin["path"]
         catalog.url(REPO, commit, path)
         item = catalog.entry(REPO, commit, path, read(path), items)
         catalog.require(item["id"] == key and item["sha256"] == pin["sha256"], key)
         m = json.loads(item["manifest"])
-        if not m["kind"].startswith("js-"):
+        if not m["kind"].startswith("js-") and m["kind"] != "provider":
             catalog.require(m.get("signature") and m["source_commit"] == source, key)
         items.append(item)
     catalog.check(items)

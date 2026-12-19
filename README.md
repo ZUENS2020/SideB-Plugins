@@ -4,6 +4,10 @@
 
 插件作者维护自己的公开 GitHub 仓库。在 Side B 打开「设置 → 插件 → 插件市场」时，播放器读取这份索引。点击安装后才从作者的指定提交下载一个 .sbp，检查 SHA-256、清单、平台与API 2 原生包签名。安装不授予网络访问权限。
 
+## 音乐来源
+
+`kind: provider` 使用 API 2 的独立音乐协议。清单须声明协议版本、登录方式、操作、联网域名与 JavaScript 依赖。音乐来源按需安装，安装不会自动连接账号。域名与权限变更后需要重新授权。首次上架须使用兼容的 SDK 打包，待目标客户端验证完成后再固定到作者的发布提交。
+
 ## 聚合歌词
 
 [聚合歌词](https://github.com/ZUENS2020/SideB-Official-Plugins#聚合歌词) 需要 JavaScript 引擎 2.0.0 或更新版本。请先更新引擎，安装插件后按需授权网易云音乐和 LRCLIB。
@@ -36,3 +40,21 @@ python catalog.py --verify
 ## 许可
 
 本仓库的原创代码采用 [GNU AGPL v3.0 only](https://github.com/ZUENS2020/SideB-Plugins/blob/main/LICENSE)。第三方组件、素材及索引指向的外部项目保留各自许可。
+
+
+## 原生界面扩展
+
+索引校验器支持 `js-ui` 的 `appearance.style`。带新控件的包应声明 `compatibility.host` 为 `>=2.0.9` 或更高。发布者在自己的仓库托管打包文件，由索引锁定提交和文件摘要。
+
+- 播放栏、封面与歌词插槽只能包含宿主支持的原生组件。提交时检查边界、重叠、主题范围和播放按钮。
+- 原页面布局使用 placements[].layout，支持 page-home、page-library、page-recent、page-artists、page-albums、page-album、page-songs 和 page-source。具体页面优先于通用曲库布局。
+- 音乐来源可在主页和侧栏声明入口，使用 page-source 定制自己的账号页。来源无权修改其他账号或全局主题。
+- 脚本动态返回的页面由播放器在运行时验证。收录前请测试启用、更新、禁用和默认布局恢复。
+
+测试示例只放在 SDK 中。
+
+## 侧栏和虚拟目录
+
+- js-ui 可用 appearance.navigation 排列侧栏分区、分组、内置路由及同包入口。只定制侧栏时可以省略 placements。
+- provider.vfs 支持 remote 多根目录与 directory 只读目录。后者只允许用户选择一个目录，不允许联网域名、写操作或账号认证。远端仍需声明域名并逐项授权。
+- 两者面向 2.0.9。提交前用 SDK 和 catalog.inspect 同时检查包，验证停用后导航恢复和旧挂载失效。SDK 的测试示例不进入市场索引。
