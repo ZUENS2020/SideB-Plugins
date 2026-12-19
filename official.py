@@ -24,7 +24,9 @@ def collect(commit, source, read):
         "cloudmusic", "lrclib", "aggregate-lyrics",
     }
     mounts = {"folder-mount", "favorites-first"}
-    catalog.require(set(packages) in (expected, expected | mounts), "unexpected official release")
+    ui = {"night-mode", "quick-controls"}
+    catalog.require(set(packages) in (expected, expected | mounts, expected | mounts | ui),
+                    "unexpected official release")
     for key, pin in sorted(packages.items()):
         path = prefix + pin["path"]
         catalog.url(REPO, commit, path)
@@ -34,6 +36,7 @@ def collect(commit, source, read):
         if not m["kind"].startswith("js-") and m["kind"] != "provider":
             catalog.require(m.get("signature") and m["source_commit"] == source, key)
         items.append(item)
+    catalog.check_dependencies([json.loads(i["manifest"]) for i in items])
     catalog.check(items)
     return items
 

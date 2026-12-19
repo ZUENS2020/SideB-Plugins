@@ -120,6 +120,56 @@
       "path": "plugins/folder-mount/1.0.0/folder-mount.sbp",
       "sha256": "71404f5cef0bc857208ecf722b28101d3176755c77261d68d0ff983d49732b18",
       "manifest": "{\"api\": 2, \"compatibility\": {\"host\": \">=2.0.9\"}, \"description\": \"浏览选定文件夹或系统已挂载的网络驱动器，按需播放，不导入本地曲库。\", \"files\": {\"main.js\": \"4da9657922822ea307d2487955c4ca2035982c852b10e128f0b853dc02b1b12d\"}, \"id\": \"folder-mount\", \"kind\": \"provider\", \"name\": \"只读目录\", \"provider\": {\"actions\": [], \"auth\": \"none\", \"protocol\": 1, \"vfs\": {\"backend\": \"directory\", \"roots\": [{\"icon\": \"folder\", \"key\": \"root\", \"title\": \"浏览文件\"}]}}, \"requires\": [\"javascript\"], \"version\": \"1.0.0\"}"
+    },
+    {
+      "id": "javascript",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "2.1.0",
+      "revision": 1,
+      "commit": "4e785f89e3cfd56b906a8a751642ee44fbd7df80",
+      "path": "plugins/javascript/2.1.0/javascript.sbp",
+      "sha256": "77e8145edd860016bbb1507088007cd918858f2d51b5ec416aa383165a74225b",
+      "manifest": "{\"api\":2,\"compatibility\":{\"host\":\">=2.1.0\"},\"description\":\"按需运行脚本。界面和音乐目录可短时复用进程，每次调用独立执行，空闲自动退出。\",\"files\":{\"worker.exe\":\"f4ce269dce45b574e6147883ddc4cc19f22524448e14d81dbe7e8877d6247ded\"},\"id\":\"javascript\",\"kind\":\"javascript\",\"name\":\"JavaScript 引擎\",\"platforms\":[\"windows-x86_64\"],\"session_protocol\":1,\"source_commit\":\"cc1dc44e64e500f26f9f3f5d0c4b1221826f7ffe\",\"version\":\"2.1.0\",\"signature\":\"896a58592aa96d0f00bfe26f7a5e75ac78a1c9f3fa078ff18803460616b6526c377ae2e8c1f15b194f1c9957b6f706ec6c8660fd56c14ad08e83a15807211302\"}"
+    },
+    {
+      "id": "favorites-first",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.1.0",
+      "revision": 1,
+      "commit": "4e785f89e3cfd56b906a8a751642ee44fbd7df80",
+      "path": "plugins/favorites-first/1.1.0/favorites-first.sbp",
+      "sha256": "7a626e6aa7d6013329b5e7b6cff349741deeec55441b2d97b9b2c884a86353a4",
+      "manifest": "{\"api\":2,\"appearance\":{\"navigation\":{\"items\":[{\"key\":\"home\"},{\"key\":\"group\",\"title\":\"常用\"},{\"icon\":\"heart\",\"key\":\"favorites\"},{\"key\":\"history\"},{\"key\":\"frequent\"},{\"key\":\"group\",\"title\":\"资料库\"},{\"key\":\"songs\"},{\"key\":\"recent\"},{\"key\":\"artists\"},{\"key\":\"albums\"},{\"key\":\"cache\"}],\"order\":[\"library\",\"lists\",\"online\",\"folders\",\"extensions\"]}},\"compatibility\":{\"host\":\">=2.1.0\"},\"declarative\":true,\"description\":\"把收藏和播放列表放到侧栏前面，保留常用入口与音乐来源。停用后恢复原来的布局。\",\"files\":{},\"id\":\"favorites-first\",\"kind\":\"js-ui\",\"name\":\"收藏优先\",\"version\":\"1.1.0\"}"
+    },
+    {
+      "id": "folder-mount",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.1.0",
+      "revision": 1,
+      "commit": "4e785f89e3cfd56b906a8a751642ee44fbd7df80",
+      "path": "plugins/folder-mount/1.1.0/folder-mount.sbp",
+      "sha256": "3b4d935cbca157903d72c07bf6f59245a53cddf4eb17ca49a0c8ef3c9c6db6be",
+      "manifest": "{\"api\":2,\"compatibility\":{\"host\":\">=2.1.0\"},\"declarative\":true,\"description\":\"浏览选定文件夹或系统已挂载的网络驱动器，按需播放，不导入本地曲库。\",\"files\":{},\"id\":\"folder-mount\",\"kind\":\"provider\",\"name\":\"只读目录\",\"provider\":{\"actions\":[],\"auth\":\"none\",\"protocol\":1,\"vfs\":{\"backend\":\"directory\",\"roots\":[{\"icon\":\"folder\",\"key\":\"root\",\"title\":\"浏览文件\"}]}},\"version\":\"1.1.0\"}"
+    },
+    {
+      "id": "quick-controls",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 1,
+      "commit": "4e785f89e3cfd56b906a8a751642ee44fbd7df80",
+      "path": "plugins/quick-controls/1.0.0/quick-controls.sbp",
+      "sha256": "822a8a70301689851b24a3f86f9ea432fcb51a9f6610466b910c3c52e618301e",
+      "manifest": "{\"api\":2,\"commands\":[{\"action\":\"queue\",\"id\":\"queue\",\"shortcut\":\"Ctrl+Alt+Q\",\"surfaces\":[\"mini\",\"player\",\"sidebar\"],\"title\":\"播放队列\"},{\"action\":\"like-now\",\"id\":\"like\",\"shortcut\":\"Ctrl+Alt+H\",\"surfaces\":[\"mini\",\"player\",\"queue\"],\"title\":\"喜欢当前歌曲\",\"when\":\"track\"},{\"action\":\"mode\",\"id\":\"mode\",\"shortcut\":\"Ctrl+Alt+M\",\"surfaces\":[\"mini\",\"player\",\"library\",\"queue\"],\"title\":\"切换播放顺序\"}],\"compatibility\":{\"host\":\">=2.1.0\"},\"declarative\":true,\"description\":\"在主页追加一行播放操作，提供可自定义的队列、喜欢和播放顺序快捷键。\",\"files\":{},\"id\":\"quick-controls\",\"kind\":\"js-ui\",\"name\":\"快捷播放\",\"placements\":[{\"id\":\"controls\",\"layout\":{\"append\":true,\"blocks\":[{\"action\":\"command:queue\",\"col\":0,\"kind\":\"button\",\"label\":\"播放队列\",\"row\":0,\"span\":4},{\"action\":\"command:like\",\"col\":4,\"kind\":\"button\",\"label\":\"喜欢当前歌曲\",\"row\":0,\"span\":4},{\"action\":\"command:mode\",\"col\":8,\"kind\":\"button\",\"label\":\"切换播放顺序\",\"row\":0,\"span\":4}],\"order\":[\"custom\"]},\"target\":\"page-home\",\"title\":\"快捷播放\"}],\"version\":\"1.0.0\"}"
+    },
+    {
+      "id": "night-mode",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "1.0.0",
+      "revision": 1,
+      "commit": "4e785f89e3cfd56b906a8a751642ee44fbd7df80",
+      "path": "plugins/night-mode/1.0.0/night-mode.sbp",
+      "sha256": "e7bfd74983c681e92bc0debdf90151af05543cdd3936a10f908865f085da33ac",
+      "manifest": "{\"api\":2,\"appearance\":{\"accent\":16735092,\"canvas\":1842206,\"sidebar\":2500137},\"compatibility\":{\"host\":\">=2.1.0\"},\"declarative\":true,\"description\":\"深色资料库与侧栏，保留原有的导航、控件和播放布局。\",\"files\":{},\"id\":\"night-mode\",\"kind\":\"js-ui\",\"name\":\"夜色\",\"version\":\"1.0.0\"}"
     }
   ]
 }
