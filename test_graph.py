@@ -3,7 +3,35 @@ import json
 import unittest
 from itertools import product
 
-from catalog import accepts, check_dependencies, current_revisions
+from catalog import INDEX, ROOT, accepts, check_active, check_dependencies, current_revisions, read, validate
+
+
+class Inventory(unittest.TestCase):
+    def test_lyrics_are_independent_and_opt_in(self):
+        items = read(INDEX)
+        retired = read(ROOT / "retired.json")
+        check_active(items, retired)
+        current = {i["id"]: json.loads(i["manifest"]) for i in sorted(
+            items, key=lambda i: (tuple(map(int, i["version"].split("."))), i["revision"]))}
+        self.assertFalse({"aggregate-lyrics", "netease-music"} & current.keys())
+        for name, domain in (("netease-lyrics", "music.163.com"), ("lrclib", "lrclib.net")):
+            m = current[name]
+            self.assertEqual(m["kind"], "js-provider")
+            self.assertEqual(m["requires"], ["javascript"])
+            self.assertEqual(m["domains"], [domain])
+            self.assertEqual(len(m["sources"]), 1)
+            self.assertEqual("lyrics.supplement" in m["sources"][0]["capabilities"], name == "netease-lyrics")
+        self.assertNotIn("domains", current["cloudmusic"])
+        self.assertEqual(current["cloudmusic"]["kind"], "lyrics")
+        invalid = current["netease-lyrics"]
+        invalid["sources"][0]["outputs"] = ["line"]
+        with self.assertRaisesRegex(ValueError, "translation output"):
+            validate(invalid)
+
+    def test_withdrawn_and_fixture_ids_stay_out(self):
+        for name in ("netease-music", "mock-music", "qa-timed", "domain-example", "aggregate-lyrics"):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "cannot be listed"):
+                check_active([{"id": name}], read(ROOT / "retired.json"))
 
 
 def plugin(key, version="1.0.0", **features):

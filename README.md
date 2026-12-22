@@ -4,13 +4,27 @@
 
 插件作者维护自己的公开 GitHub 仓库。在 Side B 打开「设置 → 插件 → 插件市场」时，播放器读取这份索引。点击安装后才从作者的指定提交下载一个 .sbp，检查 SHA-256、清单、平台与API 2 原生包签名。安装不授予网络访问权限。
 
+## 选装指南
+
+| 用途 | 插件 | 依赖和授权 |
+| --- | --- | --- |
+| 首次启动 | 本地歌词、双语译文、JavaScript 引擎 | [默认三项](https://github.com/ZUENS2020/SideB-Essentials)，离线可用 |
+| 在线歌词 | [网易云歌词](https://github.com/ZUENS2020/SideB-Official-Plugins/tree/main/sdk/netease-lyrics) | JS 引擎，单独授权 `music.163.com` |
+| 在线歌词 | [LRCLIB 同步歌词](https://github.com/ZUENS2020/SideB-Official-Plugins/tree/main/sdk/lrclib) | JS 引擎，单独授权 `lrclib.net` |
+| 本地导入 | 网易云歌词导入 | 只读导出的 JSON，无账号权限 |
+| 音频 | NCM 音频、FFmpeg 转码、VST3 效果器 | 按需安装，转码需要 FFmpeg 和 ffprobe |
+| 音乐来源 | 只读目录 | 2.1 起可用无脚本版本 |
+| 界面 | 夜色、收藏优先、快捷播放 | 当前版本不需要常驻进程 |
+
+### 歌词来源
+
+**需要中文译文**时，使用 Side B 2.2.1 或更高版本，启用双语译文，安装并授权网易云歌词。已有带时间轴的单语歌词也能按需匹配。LRCLIB 独立提供同步原文，可单独使用。两者都无需账号，安装时均不默认授权。
+
+原「聚合歌词」已下架。老用户可先安装所需来源，分别授权后停用原插件。播放器不会把旧插件的联网授权转交给新插件。
+
 ## 音乐来源
 
 `kind: provider` 使用 API 2 的独立音乐协议。远端清单须声明协议版本、登录方式、操作、联网域名与 JavaScript 依赖。2.1 的只读目录可声明 `declarative: true`，省略脚本和引擎依赖。音乐来源按需安装，安装不会自动连接账号。域名与权限变更后需要重新授权。首次上架须使用兼容的 SDK 打包，待目标客户端验证完成后再固定到作者的发布提交。
-
-## 聚合歌词
-
-[聚合歌词](https://github.com/ZUENS2020/SideB-Official-Plugins#聚合歌词) 需要 JavaScript 引擎 2.0.0 或更新版本。请先更新引擎，安装插件后按需授权网易云音乐和 LRCLIB。
 
 ## 版本兼容
 
@@ -51,7 +65,7 @@ python catalog.py --verify
 
 ## 下架记录
 
-客户端只读取 index.json。已下架的 SDK 示例留在 retired.json 供历史版本核验，其 ID 保留，不参与市场搜索、安装和更新。测试夹具只在开发环境生成。
+客户端只读取 index.json。已下架的聚合歌词和 SDK 示例留在 retired.json 供历史版本核验，其 ID 保留，不参与市场搜索、安装和更新。开发中的账号接入和测试夹具不进入市场。
 
 ## 许可
 

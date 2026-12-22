@@ -21,12 +21,11 @@ def collect(commit, source, read):
     packages = receipt["targets"][TARGET]
     expected = {
         "lyrics", "translation", "javascript", "effects", "converter", "ncm",
-        "cloudmusic", "lrclib", "aggregate-lyrics",
+        "cloudmusic", "lrclib", "netease-lyrics",
     }
     mounts = {"folder-mount", "favorites-first"}
     ui = {"night-mode", "quick-controls"}
-    catalog.require(set(packages) in (expected, expected | mounts, expected | mounts | ui),
-                    "unexpected official release")
+    catalog.require(set(packages) == expected | mounts | ui, "unexpected official release")
     for key, pin in sorted(packages.items()):
         path = prefix + pin["path"]
         catalog.url(REPO, commit, path)
@@ -41,16 +40,44 @@ def collect(commit, source, read):
     return items
 
 
+def collect_scripts(commit, source, version, read, current):
+    """Validate both script receipts against a single reviewed CI build."""
+    for sha in (commit, source):
+        catalog.require(re.fullmatch("[0-9a-f]{40}", sha), "full commit required")
+    catalog.require(catalog.release(version), "release version required")
+    items, runs = [], set()
+    for name, domain in (("netease-lyrics", "music.163.com"), ("lrclib", "lrclib.net")):
+        folder = f"plugins/{name}/{version}/"
+        receipt = json.loads(read(folder + "build.json"))
+        runs.add(receipt["run"])
+        catalog.require(receipt["source"] == source and receipt["run"].isdecimal(), name)
+        path = folder + name + ".sbp"
+        item = catalog.entry(REPO, commit, path, read(path), current + items)
+        m = json.loads(item["manifest"])
+        catalog.require(item["sha256"] == receipt["sha256"] and item["version"] == version, name)
+        catalog.require(m["id"] == name and m["kind"] == "js-provider" and m["domains"] == [domain]
+                        and m["requires"] == ["javascript"] and len(m["sources"]) == 1, name)
+        items.append(item)
+    catalog.require(len(runs) == 1, "mixed build receipts")
+    catalog.check(current + items)
+    catalog.check_dependencies(catalog.current_revisions(current + items))
+    return items
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("commit")
     cli.add_argument("source")
+    cli.add_argument("--scripts", metavar="VERSION")
     cli.add_argument("--repo", type=Path, default=Path("../SideB-Official-Plugins"))
     args = cli.parse_args()
 
     def read(path):
         return subprocess.check_output(["git", "-C", args.repo, "show", f"{args.commit}:{path}"])
 
-    items = collect(args.commit, args.source, read)
+    if args.scripts:
+        items = collect_scripts(args.commit, args.source, args.scripts, read, catalog.read(catalog.INDEX))
+    else:
+        items = collect(args.commit, args.source, read)
     with Path("candidate.json").open("xb") as out:
         out.write(catalog.encode(items))

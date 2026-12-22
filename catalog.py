@@ -395,9 +395,10 @@ def validate(m, packed=True):
         ids.add(s["id"])
         label(s["name"], 64)
         used.update(distinct(s["domains"], 8))
-        caps = distinct(s["capabilities"], 2)
+        caps = distinct(s["capabilities"], 3)
         outputs = distinct(s["outputs"], 3)
-        require({"lyrics.fetch"} <= caps <= {"lyrics.fetch","lyrics.refresh"}, "capability")
+        require({"lyrics.fetch"} <= caps <= {"lyrics.fetch", "lyrics.refresh", "lyrics.supplement"}, "capability")
+        require("lyrics.supplement" not in caps or "translation" in outputs, "translation output required")
         require(outputs <= {"word","line","translation"} and outputs & {"word","line"}, "outputs")
     require(used == hosts, "domain scope")
 
@@ -558,6 +559,14 @@ def read(path):
     return doc["packages"]
 
 
+def check_active(items, retired):
+    blocked = {i["id"] for i in retired} | {"qa-timed", "domain-example", "mock-music", "netease-music"}
+    require(not any(i["id"] in blocked for i in items), "test, withdrawn and retired packages cannot be listed")
+    for item in items:
+        validate(json.loads(item["manifest"]))
+    check_dependencies(current_revisions(items))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--add", nargs=3, metavar=("OWNER/REPO", "COMMIT", "PATH"))
@@ -569,14 +578,8 @@ def main():
     if args.add:
         items.append(entry(*args.add, download(*args.add), items))
     retired = read(ROOT / "retired.json")
-    inactive = {i["id"] for i in retired}
-    require(not any(i["id"] in inactive | {"qa-timed","domain-example"} for i in items),
-            "test and retired packages cannot be listed")
-    active = [json.loads(item["manifest"]) for item in items]
-    for meta in active:
-        validate(meta)
+    check_active(items, retired)
     check(items + retired, base)
-    check_dependencies(current_revisions(items))
     if args.verify:
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(verify, [i for i in items if i not in base]))

@@ -2,16 +2,6 @@
   "schema": 2,
   "packages": [
     {
-      "id": "aggregate-lyrics",
-      "repository": "ZUENS2020/SideB-Official-Plugins",
-      "version": "2.0.0",
-      "revision": 1,
-      "commit": "1c0af9ab0ab34d10effb35f17127eaaaa9f6bd3d",
-      "path": "releases/83c29a9943085c97f474ca92ddd9442af0a6a8e9/portable/aggregate-lyrics.sbp",
-      "sha256": "c977134a14f117c9ed37e5c7ec0d60fbaf3ca9d179b6d622b9a4232dccb2d945",
-      "manifest": "{\"api\": 2, \"description\": \"按授权查询指定来源的时间轴和可用译文。\", \"domains\": [\"music.163.com\", \"lrclib.net\"], \"files\": {\"main.js\": \"7ba7ba8797e9efe436a02e908b34625f817f39de83461c55c5f4f1083cb6ac11\"}, \"id\": \"aggregate-lyrics\", \"kind\": \"js-provider\", \"name\": \"聚合歌词\", \"requires\": [\"javascript\"], \"sources\": [{\"capabilities\": [\"lyrics.fetch\", \"lyrics.refresh\"], \"domains\": [\"music.163.com\"], \"id\": \"netease\", \"name\": \"网易云音乐\", \"outputs\": [\"line\", \"word\", \"translation\"]}, {\"capabilities\": [\"lyrics.fetch\", \"lyrics.refresh\"], \"domains\": [\"lrclib.net\"], \"id\": \"lrclib\", \"name\": \"LRCLIB\", \"outputs\": [\"line\"]}], \"version\": \"2.0.0\"}"
-    },
-    {
       "id": "cloudmusic",
       "repository": "ZUENS2020/SideB-Official-Plugins",
       "version": "2.0.0",
@@ -92,16 +82,6 @@
       "manifest": "{\"api\":2,\"description\":\"按时间匹配本地译文和来源中的双语行。支持 .t.lrc 等译文文件。\",\"files\":{\"worker.exe\":\"62deea2bccb4232dbb82ab62e10dc854a53a4999d789fb044be70f4ad1515d27\"},\"id\":\"translation\",\"kind\":\"translation\",\"name\":\"双语译文\",\"platforms\":[\"windows-x86_64\"],\"requires\":[\"lyrics\"],\"source_commit\":\"83c29a9943085c97f474ca92ddd9442af0a6a8e9\",\"suffixes\":[\"t.lrc\",\"trans.lrc\",\"translated.lrc\"],\"version\":\"2.0.0\",\"signature\":\"46dbeab17087a7b30fc7249b1ece08c9b6e853138668273595e672de7b2ce86e23a9f4764a57e677a4ef063a47703f6d8e237491ccd3818c2cbc21784eb45209\"}"
     },
     {
-      "id": "aggregate-lyrics",
-      "repository": "ZUENS2020/SideB-Official-Plugins",
-      "version": "2.0.2",
-      "revision": 1,
-      "commit": "2fd2cb62d3b1966a6ce99de4dc0f5f6f01bca67a",
-      "path": "releases/b9be745445f76f91e6c9b2f5cac05374a75d0752/portable/aggregate-lyrics.sbp",
-      "sha256": "1355ca2bffdbd6f3c88825f6dbe5dbf5f9d5754c0164879ff32e0ae158784f55",
-      "manifest": "{\"api\": 2, \"description\": \"按授权查询指定来源的时间轴和可用译文。\", \"domains\": [\"music.163.com\", \"lrclib.net\"], \"files\": {\"main.js\": \"0288490c4bb6897fbf79471d9e32f44b4ca242c50ae1798dee47b10ed6dca484\"}, \"id\": \"aggregate-lyrics\", \"kind\": \"js-provider\", \"name\": \"聚合歌词\", \"requires\": [\"javascript\"], \"sources\": [{\"capabilities\": [\"lyrics.fetch\", \"lyrics.refresh\"], \"domains\": [\"music.163.com\"], \"id\": \"netease\", \"name\": \"网易云音乐\", \"outputs\": [\"line\", \"word\", \"translation\"]}, {\"capabilities\": [\"lyrics.fetch\", \"lyrics.refresh\"], \"domains\": [\"lrclib.net\"], \"id\": \"lrclib\", \"name\": \"LRCLIB\", \"outputs\": [\"line\"]}], \"version\": \"2.0.2\"}"
-    },
-    {
       "id": "favorites-first",
       "repository": "ZUENS2020/SideB-Official-Plugins",
       "version": "1.0.0",
@@ -170,6 +150,26 @@
       "path": "plugins/night-mode/1.0.0/night-mode.sbp",
       "sha256": "e7bfd74983c681e92bc0debdf90151af05543cdd3936a10f908865f085da33ac",
       "manifest": "{\"api\":2,\"appearance\":{\"accent\":16735092,\"canvas\":1842206,\"sidebar\":2500137},\"compatibility\":{\"host\":\">=2.1.0\"},\"declarative\":true,\"description\":\"深色资料库与侧栏，保留原有的导航、控件和播放布局。\",\"files\":{},\"id\":\"night-mode\",\"kind\":\"js-ui\",\"name\":\"夜色\",\"version\":\"1.0.0\"}"
+    },
+    {
+      "id": "netease-lyrics",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "2.2.1",
+      "revision": 1,
+      "commit": "9f716e0746fc56212782b2d0093cb80d5521c0cb",
+      "path": "plugins/netease-lyrics/2.2.1/netease-lyrics.sbp",
+      "sha256": "1a8d1a1d2c8ae67c1ff6fcbb7870f3937ef49016d0439d17485345a1a669d39a",
+      "manifest": "{\"api\": 2, \"compatibility\": {\"host\": \">=2.2.1\"}, \"description\": \"查询逐行或逐字歌词，并为已有原文匹配可用译文。无需登录。\", \"domains\": [\"music.163.com\"], \"files\": {\"main.js\": \"74d2496c3c9447680cf8a58019e2603bb04f4b96344dc9f7eb5ba17e51d1987b\"}, \"id\": \"netease-lyrics\", \"kind\": \"js-provider\", \"name\": \"网易云歌词\", \"requires\": [\"javascript\"], \"sources\": [{\"capabilities\": [\"lyrics.fetch\", \"lyrics.refresh\", \"lyrics.supplement\"], \"domains\": [\"music.163.com\"], \"id\": \"netease\", \"name\": \"网易云音乐\", \"outputs\": [\"line\", \"word\", \"translation\"]}], \"version\": \"2.2.1\"}"
+    },
+    {
+      "id": "lrclib",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "2.2.1",
+      "revision": 1,
+      "commit": "9f716e0746fc56212782b2d0093cb80d5521c0cb",
+      "path": "plugins/lrclib/2.2.1/lrclib.sbp",
+      "sha256": "5242a6f5b2b258549697bea27ebb54739eaebc5055f060875d01aa0c3aa8f439",
+      "manifest": "{\"api\": 2, \"description\": \"从 LRCLIB 查找逐行同步原文，按艺人、专辑和时长核对版本。\", \"domains\": [\"lrclib.net\"], \"files\": {\"main.js\": \"b78144290aa451998a9b849a74c3702cd309d21444848558c5d34e698eeb1351\"}, \"id\": \"lrclib\", \"kind\": \"js-provider\", \"name\": \"LRCLIB 同步歌词\", \"requires\": [\"javascript\"], \"sources\": [{\"capabilities\": [\"lyrics.fetch\", \"lyrics.refresh\"], \"domains\": [\"lrclib.net\"], \"id\": \"lrclib\", \"name\": \"LRCLIB\", \"outputs\": [\"line\"]}], \"version\": \"2.2.1\"}"
     }
   ]
 }
