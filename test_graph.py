@@ -17,12 +17,16 @@ class Inventory(unittest.TestCase):
         for name, domain in (("netease-lyrics", "music.163.com"), ("lrclib", "lrclib.net")):
             m = current[name]
             self.assertEqual(m["kind"], "js-provider")
-            self.assertEqual(m["requires"], ["javascript"])
+            self.assertEqual(m["requires"], [{"capability": "javascript", "version": ">=2.2.2"}])
+            self.assertEqual(m["compatibility"], {"host": ">=2.2.2"})
+            self.assertTrue(accepts(m["requires"][0]["version"], current["javascript"]["version"]))
+            self.assertFalse(accepts(m["compatibility"]["host"], "2.2.1"))
             self.assertEqual(m["domains"], [domain])
             self.assertEqual(len(m["sources"]), 1)
             self.assertEqual("lyrics.supplement" in m["sources"][0]["capabilities"], name == "netease-lyrics")
         self.assertNotIn("domains", current["cloudmusic"])
         self.assertEqual(current["cloudmusic"]["kind"], "lyrics")
+        self.assertTrue(accepts(current["javascript"]["compatibility"]["host"], "2.1.0"))
         invalid = current["netease-lyrics"]
         invalid["sources"][0]["outputs"] = ["line"]
         with self.assertRaisesRegex(ValueError, "translation output"):

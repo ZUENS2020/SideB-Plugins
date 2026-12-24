@@ -170,6 +170,36 @@
       "path": "plugins/lrclib/2.2.1/lrclib.sbp",
       "sha256": "5242a6f5b2b258549697bea27ebb54739eaebc5055f060875d01aa0c3aa8f439",
       "manifest": "{\"api\": 2, \"description\": \"从 LRCLIB 查找逐行同步原文，按艺人、专辑和时长核对版本。\", \"domains\": [\"lrclib.net\"], \"files\": {\"main.js\": \"b78144290aa451998a9b849a74c3702cd309d21444848558c5d34e698eeb1351\"}, \"id\": \"lrclib\", \"kind\": \"js-provider\", \"name\": \"LRCLIB 同步歌词\", \"requires\": [\"javascript\"], \"sources\": [{\"capabilities\": [\"lyrics.fetch\", \"lyrics.refresh\"], \"domains\": [\"lrclib.net\"], \"id\": \"lrclib\", \"name\": \"LRCLIB\", \"outputs\": [\"line\"]}], \"version\": \"2.2.1\"}"
+    },
+    {
+      "id": "javascript",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "2.2.2",
+      "revision": 1,
+      "commit": "972d057ffd9e7a9b9663f3dab1bc53fd01398216",
+      "path": "plugins/javascript/2.2.2/javascript.sbp",
+      "sha256": "df696b750c065844e533e60d65ba05c90d344205d26e456686c843582055b771",
+      "manifest": "{\"api\":2,\"compatibility\":{\"host\":\">=2.1.0\"},\"description\":\"按需运行脚本。界面和音乐目录可短时复用进程，每次调用独立执行，空闲自动退出。\",\"files\":{\"worker.exe\":\"91443eade6d5917e8447babfd1968767f7605d79e39efea24547fb748987d856\"},\"id\":\"javascript\",\"kind\":\"javascript\",\"name\":\"JavaScript 引擎\",\"platforms\":[\"windows-x86_64\"],\"session_protocol\":1,\"source_commit\":\"1ce39d753342d9f26ed425823fb2e3d75d7f433a\",\"version\":\"2.2.2\",\"signature\":\"3f71cef74deb113a47f94c2dca943d9a531b404c9c5bce063d5e2c155306d988bc8f6cb716b1aa9f43a8e6040e33abcf1ad9a8267c1d1642377b6ded7566e90e\"}"
+    },
+    {
+      "id": "netease-lyrics",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "2.2.2",
+      "revision": 1,
+      "commit": "972d057ffd9e7a9b9663f3dab1bc53fd01398216",
+      "path": "plugins/netease-lyrics/2.2.2/netease-lyrics.sbp",
+      "sha256": "6f012f7979bf738813dcbadba412f0d4111469f6814df3e03889bc5110f77280",
+      "manifest": "{\"api\": 2, \"compatibility\": {\"host\": \">=2.2.2\"}, \"description\": \"查询逐行或逐字歌词，并为已有原文匹配可用译文。无需登录。\", \"domains\": [\"music.163.com\"], \"files\": {\"main.js\": \"677f412d8f4fe43cddb5bee33994fabd2d363120323dc0815f4b665a8fb97117\"}, \"id\": \"netease-lyrics\", \"kind\": \"js-provider\", \"name\": \"网易云歌词\", \"requires\": [{\"capability\": \"javascript\", \"version\": \">=2.2.2\"}], \"sources\": [{\"capabilities\": [\"lyrics.fetch\", \"lyrics.refresh\", \"lyrics.supplement\"], \"domains\": [\"music.163.com\"], \"id\": \"netease\", \"name\": \"网易云音乐\", \"outputs\": [\"line\", \"word\", \"translation\"]}], \"version\": \"2.2.2\"}"
+    },
+    {
+      "id": "lrclib",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "2.2.2",
+      "revision": 1,
+      "commit": "972d057ffd9e7a9b9663f3dab1bc53fd01398216",
+      "path": "plugins/lrclib/2.2.2/lrclib.sbp",
+      "sha256": "f34b76382856485b449d916e461c090850bbc57f5701e23975664742f5f473f2",
+      "manifest": "{\"api\": 2, \"compatibility\": {\"host\": \">=2.2.2\"}, \"description\": \"从 LRCLIB 查找逐行同步原文，按艺人、专辑和时长核对版本。\", \"domains\": [\"lrclib.net\"], \"files\": {\"main.js\": \"181ad7173ec2049d21618135a1720d3f0f836dfe8ce87e76b81783e9823cb15d\"}, \"id\": \"lrclib\", \"kind\": \"js-provider\", \"name\": \"LRCLIB 同步歌词\", \"requires\": [{\"capability\": \"javascript\", \"version\": \">=2.2.2\"}], \"sources\": [{\"capabilities\": [\"lyrics.fetch\", \"lyrics.refresh\"], \"domains\": [\"lrclib.net\"], \"id\": \"lrclib\", \"name\": \"LRCLIB\", \"outputs\": [\"line\"]}], \"version\": \"2.2.2\"}"
     }
   ]
 }

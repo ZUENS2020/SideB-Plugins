@@ -40,23 +40,37 @@ def collect(commit, source, read):
     return items
 
 
-def collect_scripts(commit, source, version, read, current):
-    """Validate both script receipts against a single reviewed CI build."""
+def collect_scripts(commit, source, version, read, current, *, with_engine=False):
+    """Import the two providers and, when shipped together, their signed engine."""
     for sha in (commit, source):
         catalog.require(re.fullmatch("[0-9a-f]{40}", sha), "full commit required")
     catalog.require(catalog.release(version), "release version required")
     items, runs = [], set()
-    for name, domain in (("netease-lyrics", "music.163.com"), ("lrclib", "lrclib.net")):
+    packages = {"netease-lyrics": "music.163.com", "lrclib": "lrclib.net"}
+    if with_engine:
+        packages = {"javascript": None, **packages}
+    for name, domain in packages.items():
         folder = f"plugins/{name}/{version}/"
         receipt = json.loads(read(folder + "build.json"))
+        catalog.require(receipt["source"] == source and isinstance(receipt["run"], str)
+                        and re.fullmatch("[1-9][0-9]*", receipt["run"]), name)
         runs.add(receipt["run"])
-        catalog.require(receipt["source"] == source and receipt["run"].isdecimal(), name)
         path = folder + name + ".sbp"
         item = catalog.entry(REPO, commit, path, read(path), current + items)
         m = json.loads(item["manifest"])
         catalog.require(item["sha256"] == receipt["sha256"] and item["version"] == version, name)
-        catalog.require(m["id"] == name and m["kind"] == "js-provider" and m["domains"] == [domain]
-                        and m["requires"] == ["javascript"] and len(m["sources"]) == 1, name)
+        catalog.require(m["id"] == name, name)
+        if name == "javascript":
+            catalog.require(m["kind"] == name and m.get("signature") and m["source_commit"] == source
+                            and m["platforms"] == [TARGET] and m["session_protocol"] == 1
+                            and not m.get("domains"), name)
+        else:
+            catalog.require(m["kind"] == "js-provider" and m["domains"] == [domain]
+                            and catalog.requirements(m) == {"javascript"} and len(m["sources"]) == 1, name)
+            if with_engine:
+                catalog.require(m.get("compatibility") == {"host": ">=" + version}
+                                and m["requires"] == [{"capability": "javascript", "version": ">=" + version}],
+                                "host and engine must match the coordinated release")
         items.append(item)
     catalog.require(len(runs) == 1, "mixed build receipts")
     catalog.check(current + items)
@@ -68,15 +82,18 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("commit")
     cli.add_argument("source")
-    cli.add_argument("--scripts", metavar="VERSION")
+    group = cli.add_mutually_exclusive_group()
+    group.add_argument("--scripts", metavar="VERSION")
+    group.add_argument("--lyrics", metavar="VERSION", help="providers and signed engine from one build")
     cli.add_argument("--repo", type=Path, default=Path("../SideB-Official-Plugins"))
     args = cli.parse_args()
 
     def read(path):
         return subprocess.check_output(["git", "-C", args.repo, "show", f"{args.commit}:{path}"])
 
-    if args.scripts:
-        items = collect_scripts(args.commit, args.source, args.scripts, read, catalog.read(catalog.INDEX))
+    if args.scripts or args.lyrics:
+        items = collect_scripts(args.commit, args.source, args.scripts or args.lyrics, read,
+                                catalog.read(catalog.INDEX), with_engine=bool(args.lyrics))
     else:
         items = collect(args.commit, args.source, read)
     with Path("candidate.json").open("xb") as out:
