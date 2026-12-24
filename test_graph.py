@@ -7,6 +7,17 @@ from catalog import INDEX, ROOT, accepts, check_active, check_dependencies, curr
 
 
 class Inventory(unittest.TestCase):
+    def test_engine_rebuild_supersedes_the_original_without_changing_compatibility(self):
+        pins = [pin for pin in read(INDEX) if (pin["id"], pin["version"]) == ("javascript", "2.2.2")]
+        pins.sort(key=lambda pin: pin["revision"])
+        self.assertEqual([p["revision"] for p in pins], list(range(1, len(pins) + 1)))
+        self.assertGreaterEqual(len(pins), 2)
+        first, latest = (json.loads(p["manifest"]) for p in (pins[0], pins[-1]))
+        for key in ("api", "compatibility", "session_protocol", "platforms"):
+            self.assertEqual(first[key], latest[key])
+        self.assertNotEqual(first["files"], latest["files"])
+        self.assertEqual(current_revisions(pins[::-1]), [latest])
+
     def test_lyrics_are_independent_and_opt_in(self):
         items = read(INDEX)
         retired = read(ROOT / "retired.json")

@@ -200,6 +200,16 @@
       "path": "plugins/lrclib/2.2.2/lrclib.sbp",
       "sha256": "f34b76382856485b449d916e461c090850bbc57f5701e23975664742f5f473f2",
       "manifest": "{\"api\": 2, \"compatibility\": {\"host\": \">=2.2.2\"}, \"description\": \"从 LRCLIB 查找逐行同步原文，按艺人、专辑和时长核对版本。\", \"domains\": [\"lrclib.net\"], \"files\": {\"main.js\": \"181ad7173ec2049d21618135a1720d3f0f836dfe8ce87e76b81783e9823cb15d\"}, \"id\": \"lrclib\", \"kind\": \"js-provider\", \"name\": \"LRCLIB 同步歌词\", \"requires\": [{\"capability\": \"javascript\", \"version\": \">=2.2.2\"}], \"sources\": [{\"capabilities\": [\"lyrics.fetch\", \"lyrics.refresh\"], \"domains\": [\"lrclib.net\"], \"id\": \"lrclib\", \"name\": \"LRCLIB\", \"outputs\": [\"line\"]}], \"version\": \"2.2.2\"}"
+    },
+    {
+      "id": "javascript",
+      "repository": "ZUENS2020/SideB-Official-Plugins",
+      "version": "2.2.2",
+      "revision": 2,
+      "commit": "90e87f887373285a262497caf80fd4dd0689c13a",
+      "path": "plugins/javascript/2.2.2-r2/javascript.sbp",
+      "sha256": "c6e4fe6c160c9bbb571f71bb30a138eae5e64baf48ef7f159ccd4a8572bcb63f",
+      "manifest": "{\"api\":2,\"compatibility\":{\"host\":\">=2.1.0\"},\"description\":\"按需运行脚本。界面和音乐目录可短时复用进程，每次调用独立执行，空闲自动退出。\",\"files\":{\"worker.exe\":\"c492ba7a58b234a1526eb18ea74820f63adbf7bd8133eb8fa14f19f3a13d607f\"},\"id\":\"javascript\",\"kind\":\"javascript\",\"name\":\"JavaScript 引擎\",\"platforms\":[\"windows-x86_64\"],\"session_protocol\":1,\"source_commit\":\"f7b79c62b29ab163ac35305e5bacbfccf82502b3\",\"version\":\"2.2.2\",\"signature\":\"14a8cc79fc642fe1010d1a7e49b2fac134cf88c77504e9e76f06621e02b2c2603650ef0fef01b4cac901d3e872a69ca4d35407df4557c63d1d6d9a9e65e4dc0c\"}"
     }
   ]
 }

@@ -40,17 +40,25 @@ def collect(commit, source, read):
     return items
 
 
-def collect_scripts(commit, source, version, read, current, *, with_engine=False):
-    """Import the two providers and, when shipped together, their signed engine."""
+def collect_scripts(commit, source, version, read, current, *, with_engine=False, engine_fix=False):
+    """Import a provider release or an engine-only rebuild with unchanged capabilities."""
     for sha in (commit, source):
         catalog.require(re.fullmatch("[0-9a-f]{40}", sha), "full commit required")
     catalog.require(catalog.release(version), "release version required")
     items, runs = [], set()
     packages = {"netease-lyrics": "music.163.com", "lrclib": "lrclib.net"}
-    if with_engine:
+    suffix = ""
+    if engine_fix:
+        prior = [i for i in current if i["id"] == "javascript" and i["version"] == version]
+        catalog.require(prior and not with_engine, "missing initial engine release")
+        latest = max(prior, key=lambda i: i["revision"])
+        catalog.require(latest["revision"] == len(prior), "unexpected revision gap")
+        suffix = f"-r{latest['revision'] + 1}"
+        packages = {"javascript": None}
+    elif with_engine:
         packages = {"javascript": None, **packages}
     for name, domain in packages.items():
-        folder = f"plugins/{name}/{version}/"
+        folder = f"plugins/{name}/{version}{suffix}/"
         receipt = json.loads(read(folder + "build.json"))
         catalog.require(receipt["source"] == source and isinstance(receipt["run"], str)
                         and re.fullmatch("[1-9][0-9]*", receipt["run"]), name)
@@ -64,6 +72,10 @@ def collect_scripts(commit, source, version, read, current, *, with_engine=False
             catalog.require(m["kind"] == name and m.get("signature") and m["source_commit"] == source
                             and m["platforms"] == [TARGET] and m["session_protocol"] == 1
                             and not m.get("domains"), name)
+            if engine_fix:
+                def contract(manifest):
+                    return {k: v for k, v in manifest.items() if k not in ("source_commit", "files", "signature")}
+                catalog.require(contract(m) == contract(json.loads(latest["manifest"])), "engine contract changed")
         else:
             catalog.require(m["kind"] == "js-provider" and m["domains"] == [domain]
                             and catalog.requirements(m) == {"javascript"} and len(m["sources"]) == 1, name)
@@ -85,15 +97,17 @@ if __name__ == "__main__":
     group = cli.add_mutually_exclusive_group()
     group.add_argument("--scripts", metavar="VERSION")
     group.add_argument("--lyrics", metavar="VERSION", help="providers and signed engine from one build")
+    group.add_argument("--engine-fix", metavar="VERSION", help="next revision of a published engine")
     cli.add_argument("--repo", type=Path, default=Path("../SideB-Official-Plugins"))
     args = cli.parse_args()
 
     def read(path):
         return subprocess.check_output(["git", "-C", args.repo, "show", f"{args.commit}:{path}"])
 
-    if args.scripts or args.lyrics:
-        items = collect_scripts(args.commit, args.source, args.scripts or args.lyrics, read,
-                                catalog.read(catalog.INDEX), with_engine=bool(args.lyrics))
+    if args.scripts or args.lyrics or args.engine_fix:
+        items = collect_scripts(args.commit, args.source, args.scripts or args.lyrics or args.engine_fix, read,
+                                catalog.read(catalog.INDEX), with_engine=bool(args.lyrics),
+                                engine_fix=bool(args.engine_fix))
     else:
         items = collect(args.commit, args.source, read)
     with Path("candidate.json").open("xb") as out:
